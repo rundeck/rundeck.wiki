@@ -3,5 +3,5 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 ## Proposals
 
 * [[Customized Email Templates]]
-* [[Adhoc Decks]]
+* [[Ad hoc Decks]]
 * [[Server Files Layout and Organization]]
