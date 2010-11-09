@@ -15,7 +15,7 @@ A person that initiates Dispatches and perhaps defines and groups them.  Users c
 A network node representing an operating system instance that can receive Dispatches. Resources evaluate these "card hands" and hopefully do not fail. Failing causes the Dealer to bust and end the game round.
 
 ##Command (Card)
-[[Metaphor_command.png]]
+[[Metaphor_card.png]]
 
 An executable Dispatch step performed by a Resource. Examples include system command, shell script or a call to another Dispatch. Command is likened to a single playing card where the kind of sequence step is like a card suit.
 
@@ -25,7 +25,7 @@ An executable Dispatch step performed by a Resource. Examples include system com
 A sequence of Commands and additional configuration describing its invocation by the Dispatcher. A dispatch can be likened to a card hand given to each Resource. Each Resource gets the same card deal.
 
 ## Deck (Card deck)
-[[Metaphor_deck.png]]
+[[Metaphor_carddeck.png]]
 
 A group of Dispatches assumed to represent a coherent set of procedures according to the rules of the author. A deck is likened to a stack of playing cards.
 Three categories of decks:
