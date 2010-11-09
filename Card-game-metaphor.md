@@ -29,9 +29,11 @@ A sequence of Commands and additional configuration describing its invocation by
 
 A group of Dispatches assumed to represent a coherent set of procedures according to the rules of the author. A deck is likened to a stack of playing cards.
 Three categories of decks:
-*   Ad-hoc: This is an inexhaustable virtual deck representing single step dispatches. Considered the Joker's wild deck, the User can call any Command with these.
+
+*    Ad-hoc: This is an inexhaustable virtual deck representing single step dispatches. Considered the Joker's wild deck, the User can call any Command with these.
 *   User-defined: A named group of dispatches organized by the user. These are like custom decks of card hands.
 *   History: "Played hands", these are collections of Dispatch execution records corresponding to Ad-hoc or User-defined decks and can be pictured as a "discard pile". 
+
 
 ##Dispatcher (Game table)
 [[Metaphor_gametable.png]]
