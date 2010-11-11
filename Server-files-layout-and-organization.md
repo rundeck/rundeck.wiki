@@ -19,7 +19,7 @@
 * `/var/log/rundeck/error.log`
 
 ### Runtime Data
-* `/var/run/rundeck`
+* `/var/run/rundeck/data`
 
 ### Administrators Utilities
 * `/usr/sbin/rundeck-*`
