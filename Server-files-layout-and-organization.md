@@ -6,6 +6,7 @@
 ## Files
 ### Application Code
 * `/var/lib/rundeck/rundeck.war`
+* `/var/lib/rundeck/<3rd-party>.jar`
 * `/etc/init.d/rundeck`
 
 ### Configuration
