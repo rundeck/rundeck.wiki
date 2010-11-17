@@ -33,4 +33,9 @@
 *Likely a subpackage*
 
 * `/usr/bin/dispatch`
-* `/usr/bin/resources`
+* `/usr/bin/run`
+* `/usr/bin/rd-jobs`
+* `/usr/bin/rd-queue`
+* `/usr/bin/rd-project`
+* `/usr/bin/rd-setup`
+* `/usr/bin/rd-check`
