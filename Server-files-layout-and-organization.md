@@ -5,16 +5,21 @@
 
 ## Files
 ### Application Code
-* `/var/lib/rundeck/rundeck.war`
+* `/etc/init.d/rundeckd`
 * `/var/lib/rundeck/<3rd-party>.jar`
-* `/etc/init.d/rundeck`
+
 
 ### Configuration
 * `/etc/rundeck/server`
 * `/etc/rundeck/client`
 * `/etc/rundeck/security/admin.aclpolicy`
 
+### Instance Specific Configuration
+* `/var/rundeck/projects.d`
+* `/var/rundeck/jobs.d`
+
 ### Logs
+* `/var/log/rundeck/...` top level directory for all logs
 * `/var/log/rundeck/authorization.audit.log`
 * `/var/log/rundeck/error.log`
 
