@@ -8,11 +8,9 @@
 * `/etc/init.d/rundeckd`
 * `/var/lib/rundeck/<3rd-party>.jar`
 
-
 ### Configuration
 * `/etc/rundeck/server`
 * `/etc/rundeck/client`
-* `/etc/rundeck/security/admin.aclpolicy`
 
 ### Instance Specific Configuration
 * `/var/rundeck/projects.d`
@@ -22,12 +20,19 @@
 * `/var/log/rundeck/...` top level directory for all logs
 * `/var/log/rundeck/authorization.audit.log`
 * `/var/log/rundeck/error.log`
+* `/var/log/rundeck/service.log`
 
 ### Runtime Data
 * `/var/run/rundeck/data`
 
-### Administrators Utilities
-* `/usr/sbin/rundeck-*`
+### Administrators Utilities (/usr/sbin)
+TBD
+
+### Server File
+* `/var/run/rundeck/logs`
+* `/var/run/rundeck/work
+* `/var/run/rundeck/exp`
+* `/var/run/rundeck/lib`
 
 ### User Utilities 
 *Likely a subpackage*
