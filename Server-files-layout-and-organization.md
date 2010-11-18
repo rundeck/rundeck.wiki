@@ -22,16 +22,16 @@
 * `/var/log/rundeck/service.log`
 
 ### Runtime Data
-* `/var/run/rundeck/data`
+* `/var/lib/rundeck/data`
 
 ### Administrators Utilities (/usr/sbin)
 TBD
 
 ### Server File
-* `/var/run/rundeck/logs`
-* `/var/run/rundeck/work`
-* `/var/run/rundeck/exp`
-* `/var/run/rundeck/lib`
+* `/var/lib/rundeck/logs`
+* `/var/lib/rundeck/work`
+* `/var/lib/rundeck/exp`
+* `/var/lib/rundeck/bootstrap`
 
 ### User Utilities 
 *Likely a subpackage*
