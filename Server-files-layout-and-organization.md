@@ -6,7 +6,6 @@
 ## Files
 ### Application Code
 * `/etc/init.d/rundeckd`
-* `/var/lib/rundeck/<3rd-party>.jar`
 
 ### Configuration
 * `/etc/rundeck/server`
@@ -30,13 +29,14 @@ TBD
 
 ### Server File
 * `/var/run/rundeck/logs`
-* `/var/run/rundeck/work
+* `/var/run/rundeck/work`
 * `/var/run/rundeck/exp`
 * `/var/run/rundeck/lib`
 
 ### User Utilities 
 *Likely a subpackage*
 
+* `/var/lib/rundeck/<3rd-party>.jar`
 * `/usr/bin/dispatch`
 * `/usr/bin/run`
 * `/usr/bin/rd-jobs`
