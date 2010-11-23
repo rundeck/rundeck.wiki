@@ -28,7 +28,7 @@ Predicate Tags do not themselves introduce any new tags into Rundeck, instead, t
 
 For example, given a predicate like `first:` the expectation is that the first node in a tag would be selected.
 
-   [first]tag:foo+bar
+    [first]tag:foo+bar
    
 Would select the first of any nodes matching the tag foo+bar.  Other tags might include, 1%, 10%, random_sample.  Tags are provided through a plugin architecture.
 
