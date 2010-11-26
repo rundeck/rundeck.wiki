@@ -18,7 +18,7 @@ The above will present a drop down list where the value of each element is name 
 
 ```javascript
 [
-  {"name":"Name 1", "value":"Value 1"}
+  {"name":"Name 1", "value":"Value 1"},
   {"name":"Name 2", "value":"Value 2"}
 ]
 ```
