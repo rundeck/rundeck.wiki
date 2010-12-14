@@ -7,25 +7,31 @@ The script takes several options but without any arugments, it will read hosts f
 
 Read hosts from stdin
 
-      echo "dev01" | $PROG > resources.xml
+      echo "dev01" | ssh-gen-resource > resources.xml
 
 Read hosts from a file
 
-      $PROG -f hostsfile > resources.xml
+      ssh-gen-resource -f hostsfile > resources.xml
 
 Use an external collection script
 
-      $PROG -f hostsfile -s myscript.sh > resources.xml
+      ssh-gen-resource -f hostsfile -s myscript.sh > resources.xml
 
 ## Discovering hosts
 Hosts lists can be generated with a tool like [nmap](http://nmap.org). 
 Here an nmap script returns hosts listening on SSH port 22 on the specified subnet:
 
      nmap -sP 10.0.1.* -PS22 -oG nmap.out && \
-         awk '/Status: Up/ {print $2}' nmap.out > hosts
+         awk '/Status: Up/ {print $2}' nmap.out > nmap.hosts
 
-## File listing
-<pre><code>
+You can then run the ssh-gen-resource script
+
+     ssh-gen-resource -f nmap.hosts
+
+## ssh-gen-resource
+
+File listing: ssh-gen-resources
+```
 #!/bin/bash
 # Requires: mktemp
 #
@@ -165,4 +171,4 @@ fi
 #
 verbose "cleaning up temporary files"
 rm -rf ${WORKSPACE}
-</code></pre>
+```
