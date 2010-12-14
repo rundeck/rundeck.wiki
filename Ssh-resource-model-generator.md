@@ -1,5 +1,5 @@
 
-<code>
+<pre><code>
 #!/bin/bash
 # Requires: mktemp
 #
@@ -150,4 +150,4 @@ fi
 #
 verbose "cleaning up temporary files"
 rm -rf ${WORKSPACE}
-</code>
+</code></pre>
