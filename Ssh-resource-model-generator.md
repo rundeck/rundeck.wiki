@@ -25,7 +25,7 @@ Here an nmap script returns hosts listening on SSH port 22 on the specified subn
          awk '/Status: Up/ {print $2}' nmap.out > hosts
 
 ## File listing
-<pre><code>
+```bash
 #!/bin/bash
 # Requires: mktemp
 #
@@ -165,4 +165,4 @@ fi
 #
 verbose "cleaning up temporary files"
 rm -rf ${WORKSPACE}
-</code></pre>
+```
