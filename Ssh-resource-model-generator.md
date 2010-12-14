@@ -31,7 +31,8 @@ You can then run the ssh-gen-resource script
 ## ssh-gen-resource
 
 File listing: ssh-gen-resources
-```
+
+```bash
 #!/bin/bash
 # Requires: mktemp
 #
