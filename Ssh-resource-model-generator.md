@@ -1,4 +1,30 @@
+This script may help you get started creating a resource model for your RunDeck Project. 
+Given a set of hosts, this script will SCP a collection script and execute it. The results are then copied back and then aggregated.
 
+## Usage
+
+The script takes several options but without any arugments, it will read hosts from stdin and copy and execute it's built in script template.
+
+Read hosts from stdin
+
+      echo "dev01" | $PROG > resources.xml
+
+Read hosts from a file
+
+      $PROG -f hostsfile > resources.xml
+
+Use an external collection script
+
+      $PROG -f hostsfile -s myscript.sh > resources.xml
+
+## Discovering hosts
+Hosts lists can be generated with a tool like [nmap](http://nmap.org). 
+Here an nmap script returns hosts listening on SSH port 22 on the specified subnet:
+
+     nmap -sP 10.0.1.* -PS22 -oG nmap.out && \
+         awk '/Status: Up/ {print $2}' nmap.out > hosts
+
+## File listing
 <pre><code>
 #!/bin/bash
 # Requires: mktemp
@@ -7,11 +33,7 @@
 #  Takes a set of newline delimited hosts and runs a remote
 #  script to collect host metadata to generate resources.xml document. 
 #
-# DISCOVERING HOSTS
-#  Hosts lists can be generated with a tool like nmap. Here an nmap script
-#  returns hosts listening on SSH port 22 on the specified subnet:
-#     nmap -sP 10.0.1.* -PS22 -oG nmap.out && \
-#         awk '/Status: Up/ {print $2}' nmap.out > hosts
+
 
 die() { echo $* 1>&2 ; exit 1 ; }
 
@@ -36,13 +58,6 @@ OPTIONS:
   -f  hosts file (default reads stdin)
   -s  script file (default uses internal)
   -u  Remote SSH username (default=$SSH_USER)
-EXAMPLES:
-  Read hosts from stdin
-      echo "dev01" | $PROG > resources.xml
-  Read hosts from a file
-      $PROG -f hostsfile > resources.xml
-  Use an external collection script
-      $PROG -f hostsfile -s myscript.sh > resources.xml
 EOF
 }
 
