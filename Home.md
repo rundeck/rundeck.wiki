@@ -10,3 +10,6 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 
 ## Reference
 * [[Options JSON Format]]
+
+## Examples
+* [[SSH resource model generator]]
