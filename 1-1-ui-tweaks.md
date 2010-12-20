@@ -1,7 +1,11 @@
 
 ## Run page
 
-![Run page](run-page.png)
+![Run page: Prompt](run-prompt.png)
+
+![Run page: Running](run-running.png)
+
+![Run page: Last](run-last.png)
 
 ## Admin page
 
