@@ -14,6 +14,7 @@ Notes:
 ![Run page: Running](run-running.png)
 
 Notes:
+
 *    Command prompt text field should also be disabled while in "running" status
 *    Node filter control link is not displayed 
 *    Follow view options for Annotated and Compact during execution state are nice-to-have
@@ -22,6 +23,7 @@ Notes:
 ![Run page: Last](run-last.png)
 
 Notes:
+
 *    "Targeted nodeset" requires storing the filtered nodeset into execution history domain model
 *    Failed node icons would be displayed below filtered nodeset
 
