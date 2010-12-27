@@ -3,7 +3,7 @@ Given a set of hosts, this script will SCP a collection script and execute it. T
 
 ## Usage
 
-The script takes several options but without any arugments, it will read hosts from stdin and copy and execute it's built in script template.
+The script takes several options but without any arguments, it will read hosts from stdin and copy and execute it's built in script template.
 
 Read hosts from stdin
 
@@ -18,7 +18,7 @@ Use an external collection script
       ssh-gen-resource -f hostsfile -s myscript.sh > resources.xml
 
 ## Discovering hosts
-Hosts lists can be generated with a tool like [nmap](http://nmap.org). 
+Host lists can be generated with a tool like [nmap](http://nmap.org). 
 Here an nmap script returns hosts listening on SSH port 22 on the specified subnet:
 
      nmap -sP 10.0.1.* -PS22 -oG nmap.out && \
