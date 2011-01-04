@@ -2,6 +2,14 @@
 ## What is RunDeck?
 RunDeck is cross-platform open source software that helps you automate ad-hoc and routine procedures in data center or cloud environments. RunDeck allows you to run tasks on any number of nodes from a web-based or command-line interface. RunDeck also includes other features that make it easy to scale up your scripting efforts including: access control, workflow building, scheduling, logging, and integration with external sources for node and option data.
 
+## Licensing and Pricing
+
+Rundeck software is free and completely open source. There are no hidden "gotchas" or some other "enterprise" version that you must pay for, everything we do is free open source software. Download it. Try it. Use it. If you find value in it and would like to actively participate in the project, introduce yourself on the mailing list.
+
+## Where do I download development builds?
+
+Download a development build from our hudson instance here: http://build.rundeck.org
+
 ## How is it different than Puppet mcollective or Chef knife?
 
 There is a bit of overlap between rundeck and [Puppet's mcollective](http://www.puppetlabs.com/mcollective/introduction/) and [Chef's knife](http://wiki.opscode.com/display/chef/Knife).  The three allow administrators to execute commands in a distributed environment. 
