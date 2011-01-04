@@ -12,3 +12,9 @@ Rundeck has different goals though:
 * we also see role-based access controls as a primary feature since we envision rundeck as a point of delegation for self-service
 
 Ultimately, we plan on refactoring RunDeck to accept "dispatch providers" to delegate to tools like mcollective and knife.
+
+# Interoperability
+
+# Security
+
+# Technical
