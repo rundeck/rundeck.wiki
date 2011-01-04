@@ -1,5 +1,7 @@
 Welcome to the open source rundeck project.  We use this wiki for collaboration purposes.  Documentation can be found within the rundeck.org project.
 
+* [[FAQ]]
+
 ## Proposals
 
 * [[1-1 Run page]]
