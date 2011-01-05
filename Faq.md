@@ -43,13 +43,13 @@ We haven't done extensive testing on Windows yet.
 
 ## Can I use SSL?
 
-Yes, RunDeck server can be configured to use SSL. Consult the Security section in the manual. http://rundeck.org/docs/RunDeck-Guide.html#configuring-rundeck-for-ssl
+Yes, RunDeck server can be configured to use SSL. Consult the Security section in the manual. [http://rundeck.org/docs/RunDeck-Guide.html#configuring-rundeck-for-ssl](http://rundeck.org/docs/RunDeck-Guide.html#configuring-rundeck-for-ssl)
 
 # Technical
 
 ## Where are 3rd party resource model providers?
 
-* Chef server: https://github.com/opscode/chef-rundeck
-* Puppet: https://github.com/jamtur01/puppet-rundeck
+* Chef server: [https://github.com/opscode/chef-rundeck](https://github.com/opscode/chef-rundeck)
+* Puppet: [https://github.com/jamtur01/puppet-rundeck](https://github.com/jamtur01/puppet-rundeck)
 
 
