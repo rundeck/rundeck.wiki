@@ -14,6 +14,8 @@ At google groups: [http://groups.google.com/group/rundeck-discuss](http://groups
 
 At irc.freenode.net #rundeck
 
+You can see the irc logs here: [http://irclog.rundeck.org](http://irclog.rundeck.org)
+
 ## Where do I download development builds?
 
 Download a development build from our hudson instance here: http://build.rundeck.org
