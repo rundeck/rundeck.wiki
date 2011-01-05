@@ -28,10 +28,10 @@ There is some overlap between rundeck and [Puppet's mcollective](http://www.pupp
 
 Rundeck has a few goals of its own though:
 
-* Firstly, we want to create an easy way to define routine sequences as "Job workflows" to provide a simple runbook automation tool.
-* Secondly,  integrate node and environment metadata sources as RunDeck "resource model providers".
-* Third evolve role-based access control definitions into a high level DSL that ties privilege level to resource data and workflow actions
-* Lastly, we plan on refactoring RunDeck to accept "dispatch providers" to delegate to tools like mcollective and knife. 
+* Firstly, we want to create an easy way to define routine sequences as "Job workflows" as a basis for runbook automation solutions.
+* Secondly,  enable the integration of node and environment metadata sources as RunDeck "resource model providers".
+* Thirdly, evolve role-based access control definitions into a high level DSL that ties privilege level to resource model and workflow actions
+* Lastly, we plan on refactoring RunDeck to accept "dispatch providers" to delegate to tools like mcollective, knife and others for cross tool execution. 
 
 Ultimately, we want to create a tool that is simple to use for the end user of the automated process.
 
