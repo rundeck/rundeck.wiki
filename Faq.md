@@ -8,7 +8,7 @@ Rundeck software is free and completely open source. There are no hidden "gotcha
 
 ## Where is the mailing list?
 
-At google groups: http://groups.google.com/group/rundeck-discuss
+At google groups: [http://groups.google.com/group/rundeck-discuss](http://groups.google.com/group/rundeck-discuss)
 
 ## Where is the IRC channel?
 
