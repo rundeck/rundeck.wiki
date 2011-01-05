@@ -24,14 +24,16 @@ Download a development build from our hudson instance here: http://build.rundeck
 
 ## How is it different than Puppet mcollective or Chef knife?
 
-There is a bit of overlap between rundeck and [Puppet's mcollective](http://www.puppetlabs.com/mcollective/introduction/) and [Chef's knife](http://wiki.opscode.com/display/chef/Knife).  The three allow administrators to execute commands in a distributed environment. 
-Rundeck has different goals though:
+There is some overlap between rundeck and [Puppet's mcollective](http://www.puppetlabs.com/mcollective/introduction/) and [Chef's knife](http://wiki.opscode.com/display/chef/Knife).  The three allow administrators to execute commands in a distributed environment. Each provides a mechanism to use metadata-level searches for defining targeted nodes. The three also provide levels of authorization, authentication and auditing. 
 
-* firstly, we want to create an easy way to define routine sequences as "Job workflows"
-* secondly, we are very interested in using metadata-level searches for defining targeted sets of nodes (that's a bit like knife)
-* we also see role-based access controls as a primary feature since we envision rundeck as a point of delegation for self-service
+Rundeck has a few goals of its own though:
 
-Ultimately, we plan on refactoring RunDeck to accept "dispatch providers" to delegate to tools like mcollective and knife.
+* Firstly, we want to create an easy way to define routine sequences as "Job workflows" to provide a simple runbook automation tool.
+* Secondly,  integrate node and environment metadata sources as RunDeck "resource model providers".
+* Third evolve role-based access control definitions into a high level DSL that ties privilege level to resource data and workflow actions
+* Lastly, we plan on refactoring RunDeck to accept "dispatch providers" to delegate to tools like mcollective and knife. 
+
+Ultimately, we want to create a tool that is simple to use for the end user of the automated process.
 
 # Interoperability
 
