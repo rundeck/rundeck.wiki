@@ -6,6 +6,14 @@ RunDeck is cross-platform open source software that helps you automate ad-hoc an
 
 Rundeck software is free and completely open source. There are no hidden "gotchas" or some other "enterprise" version that you must pay for, everything we do is free open source software. Download it. Try it. Use it. If you find value in it and would like to actively participate in the project, introduce yourself on the mailing list.
 
+## Where is the mailing list?
+
+At google groups: http://groups.google.com/group/rundeck-discuss
+
+## Where is the IRC channel?
+
+At irc.freenode.net #rundeck
+
 ## Where do I download development builds?
 
 Download a development build from our hudson instance here: http://build.rundeck.org
@@ -26,3 +34,10 @@ Ultimately, we plan on refactoring RunDeck to accept "dispatch providers" to del
 # Security
 
 # Technical
+
+## Where are 3rd party resource model providers?
+
+* Chef server: https://github.com/opscode/chef-rundeck
+* Puppet: https://github.com/jamtur01/puppet-rundeck
+
+
