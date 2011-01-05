@@ -31,7 +31,19 @@ Ultimately, we plan on refactoring RunDeck to accept "dispatch providers" to del
 
 # Interoperability
 
+## Is RunDeck cross-platform?
+
+We're designing RunDeck to work on unix flavors and windows. This assumes the commands you execute can run on the targeted host.
+
+## What operating systems does RunDeck run on?
+Currently, we test on Linux and MacOSX. It should work on Solaris and BSD. 
+We haven't done extensive testing on Windows yet.
+
 # Security
+
+## Can I use SSL?
+
+Yes, RunDeck server can be configured to use SSL. Consult the Security section in the manual. http://rundeck.org/docs/RunDeck-Guide.html#configuring-rundeck-for-ssl
 
 # Technical
 
