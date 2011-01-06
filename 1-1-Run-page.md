@@ -26,7 +26,3 @@ Notes:
 
 *    "Targeted nodeset" requires storing the filtered nodeset into execution history domain model
 *    Failed node icons would be displayed below filtered nodeset
-
-## Admin page
-
-![Admin page](admin-page.png)
