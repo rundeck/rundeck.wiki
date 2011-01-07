@@ -4,7 +4,8 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 
 ## Proposals
 
-* [[1-1 Run page]]
+* [[1.1 Run page]]
+* [[1.1 Jobs page]]
 * [[Customized Email Templates]]
 * [[Ad hoc Decks]]
 * [[Server Files Layout and Organization]]
