@@ -55,7 +55,6 @@ Yes, RunDeck server can be configured to use SSL. Consult the Security section i
 
 ## Where are 3rd party resource model providers?
 
-* Chef server: [https://github.com/opscode/chef-rundeck](https://github.com/opscode/chef-rundeck)
-* Puppet: [https://github.com/jamtur01/puppet-rundeck](https://github.com/jamtur01/puppet-rundeck)
+The list is kept here: [https://github.com/dtolabs/rundeck/wiki/Resource-model-providers](https://github.com/dtolabs/rundeck/wiki/Resource-model-providers)
 
 
