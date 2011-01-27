@@ -41,11 +41,15 @@ Analytics is different, it uses a script tag, but then it doesn't have a UI.
 
 I looked at Survey Monkey and they use a div tag with a script tag.  
 
-    <div id="surveyMonkeyInfo"><div><script       src="http://www.surveymonkey.com/jsEmbed.aspx?sm=Y6L8WQa_2bPE_2fmR_2b4VvIWqmw_3d_3d"> </script></div>Create your <a href="http://www.surveymonkey.com/">free online surveys</a> with SurveyMonkey, the world's leading questionnaire tool.</div>
+    <div id="surveyMonkeyInfo"><div>
+    <script       src="http://www.surveymonkey.com/jsEmbed.aspx?sm=Y6L8WQa_2bPE_2fmR_2b4VvIWqmw_3d_3d">
+    </script>
+    </div>
+    Create your <a href="http://www.surveymonkey.com/">free online surveys</a> with SurveyMonkey, the world's leading questionnaire tool.</div>
     
 Which renders as such:
 
-<div id="surveyMonkeyInfo"><div><script src="http://www.surveymonkey.com/jsEmbed.aspx?sm=Y6L8WQa_2bPE_2fmR_2b4VvIWqmw_3d_3d"> </script></div>Create your <a href="http://www.surveymonkey.com/">free online surveys</a> with SurveyMonkey, the world's leading questionnaire tool.</div>
+![Survey Monkey](survey-monkey.png)
 
 The one thing that pops out is the scrollbar for the survey.  It doesn't appear seamless in terms of integration with the page.
 
