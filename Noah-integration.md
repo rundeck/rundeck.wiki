@@ -3,11 +3,11 @@ Here are a couple examples for integrating rundeck and noah.
 
 ## Resource provider integration
 
-Noah can act as a resource model provider to rundeck. The provider would generate rundeck resource.yaml from Noah "Hosts" and "Services" data.
+Noah can act as a resource model provider to rundeck. The provider would generate rundeck resource.yaml from Noah "Hosts" and "Services" data. Additionally, "Applications" and "Configurations" data can made accessible as option model data.
 
 ![Noah basic](https://dl.dropbox.com/u/17016395/noah-rundeck-basic.png)
 
-Additionally, "Applications" and "Configurations" data can made accessible as option model data.
+Rundeck exports the resource, job and option data into the execution context. This data can be accessed via environment variable data.
 
 ## Resource and dispatch provider integration
 
