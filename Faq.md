@@ -20,7 +20,7 @@ You can see the irc logs here: [http://irclog.rundeck.org](http://irclog.rundeck
 
 ## Where do I download development builds?
 
-Download a development build from our hudson instance here: http://build.rundeck.org
+Download a development build from our hudson instance here: [[http://build.rundeck.org]]
 
 ## How is it different than Puppet mcollective or Chef knife?
 
@@ -43,7 +43,7 @@ We're designing RunDeck to work on unix flavors and windows. This assumes the co
 
 ## What operating systems does RunDeck run on?
 Currently, we test on Linux and MacOSX. It should work on Solaris and BSD. 
-We haven't done extensive testing on Windows yet.
+We have have recently begun testing on Windows.
 
 # Security
 
