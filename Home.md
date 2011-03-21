@@ -1,25 +1,20 @@
 Welcome to the open source rundeck project.  We use this wiki for collaboration purposes.  Documentation can be found within the rundeck.org project.
 
 * [[FAQ]]
-
-## Proposals
-
-* [[1.1 Run page]]
-* [[1.1 Jobs page]]
-* [[Customized Email Templates]]
-* [[Ad hoc Decks]]
-* [[Server Files Layout and Organization]]
-* [[Node Filter and Summary]]
-* [[Card game metaphor]]
-* [[Embedded Job]]
-
-## Reference
-* [[Options JSON Format]]
-
-## Examples
-* [[SSH resource model generator]]
+* [[Resource-model-providers]]
 
 ## Development info
 
-* [[Development]]
-* [[Development FAQ]]
+* [[Development]] process
+* [[Noah integration]] with rundeck
+
+## Proposals
+
+* [[Ad hoc Decks]]
+* [[Node Filter and Summary]]
+* [[Card game metaphor]]
+* [[Embedded Job]]
+* [[1.1 Run page]] - Done
+* [[1.1 Jobs page]] - Done
+* [[Server Files Layout and Organization]] - Done
+
