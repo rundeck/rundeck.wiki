@@ -8,6 +8,10 @@ RunDeck is cross-platform open source software that helps you automate ad-hoc an
 
 Rundeck software is free and completely open source. It's licensed under the terms of the [Apache 2.0](http://www.apache.org/licenses/LICENSE-2.0.html). There are no hidden "gotchas" or some other "enterprise" version that you must pay for, everything we do is free open source software. Download it. Try it. Use it. If you find value in it and would like to actively participate in the project, introduce yourself on the mailing list.
 
+## Where do I log bugs?
+
+Bugs are tracked on the [Lighthouse tracker](http://rundeck.lighthouseapp.com/projects/59277-development/overview).
+
 ## Where is the mailing list?
 
 At google groups: [http://groups.google.com/group/rundeck-discuss](http://groups.google.com/group/rundeck-discuss)
