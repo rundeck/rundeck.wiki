@@ -1,4 +1,4 @@
-Welcome to the open source rundeck project.  We use this wiki for collaboration purposes.  Documentation can be found within the [[http://rundeck.org]] project. Get help [here](http://rundeck.org/help.html) via email or on IRC at #rundeck. Report bugs at [Lighthouse](http://rundeck.lighthouseapp.com/projects/59277-development/overview).
+Welcome to the open source rundeck project.  We use this wiki for collaboration purposes.  Documentation can be found within the [[http://rundeck.org]] project. Get help [here](http://rundeck.org/help.html) via email or on IRC at #rundeck. Report bugs at [Lighthouse](http://rundeck.lighthouseapp.com/projects/59277-development/overview). See the [Downloads](http://rundeck.org/downloads.html) page to get the latest rundeck release.
 
 * [[FAQ]]
 * [[Resource-model-providers]]
