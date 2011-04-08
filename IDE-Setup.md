@@ -53,13 +53,11 @@ If you can't wait - please find the file attached.
 4. Inside STS: File > Import >//General > Existing Projects into Workspace 
 Browse to the location of the rundeckapp directory and click on OK 
 During the Import STS is faultly changing something in the following files: 
-     application.properties 
-     web-app/WEB-INF/tld/c.tld 
-     web-app/WEB-INF/tld/fmt.tld 
-Please roll those changes back by just checking out the files from 
-your branch again. 
-Changes to the rundeckapp/target, .project & .settings files can be 
-ignores (maybe we should include them into the .gitignore file) 
+       application.properties 
+       web-app/WEB-INF/tld/c.tld 
+       web-app/WEB-INF/tld/fmt.tld 
+Please roll those changes back by just checking out the files from your branch again. 
+Changes to the rundeckapp/target, .project & .settings files can be ignores (maybe we should include them into the .gitignore file) 
 5. Info: Now you still got a low of warnings in the "Markers" tab inside STS. You can ignore those. I assume it is because the Grails support is  anyway not 100% perfect inside STS and it can not correctly resolve the GRAILS_HOME even if you have setted it.   Don't worry the application will run anyway. 
 6. In order to run the application you need to create a directory that 
 will act as the RDECK_BASE & RDECK_HOME directory. 
