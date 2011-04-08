@@ -18,13 +18,13 @@ Anyway using Eclipse + Groovy plugin might give you the similar comfort.
 2. Clone you forked project, add the upstream project, fech all 
 branches, create a tracking branch from the upstreak and create a topic 
 branch for your dev work. 
-     git clone g...@github.com:<youruser>/rundeck.git 
-     cd rundeck 
-     git remote add upstream git://github.com/dtolabs/rundeck.git 
-     git fetch upstream 
-     git branch -t development upstream/development 
-     git branch <yourtopic> development 
-     git checkout <yourtopic> 
+       git clone g...@github.com:<youruser>/rundeck.git 
+       cd rundeck 
+       git remote add upstream git://github.com/dtolabs/rundeck.git 
+       git fetch upstream 
+       git branch -t development upstream/development 
+       git branch <yourtopic> development 
+       git checkout <yourtopic> 
 3. Install at least Springsource Tool Suite 2.5.2 + Grails Support +  Groovy Eclipse 
          (http://grails.org/STS+Integration) 
 4. Go to rundeck/core/ and execute the gradlew/gradlew.bat 
