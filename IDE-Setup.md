@@ -1,4 +1,6 @@
-# Springsource Tool Suite
+# IDE tool setup
+
+## Springsource Tool Suite
 
 Transcribed from original Robert Krombholz [post](http://groups.google.com/group/rundeck-discuss/browse_thread/thread/9071ce0af87e2733)
 
@@ -10,7 +12,7 @@ The same might be valid for eclipse also but there seems to be no direct
 Grails plugin for Eclipse. 
 Anyway using Eclipse + Groovy plugin might give you the similar comfort. 
 
-## Setup steps (core):
+### Setup steps (core):
 
 1. For the dtolabs/rundeck on the github site 
 2. Clone you forked project, add the upstream project, fech all 
@@ -37,7 +39,7 @@ _Please note that the current .classpath file for eclipse still references versi
          File > Import > General > Existing Projects into Workspace 
 Browse to the location where youre rundeck/core directory is and click OK 
  
-## Setup steps (grails application "rundeckapp"):
+### Setup steps (grails application "rundeckapp"):
 
 _Currently there is no .project file for the grails application which makes it a bit tricky to get it into eclipse. Anyway I have build one that works for me and I will make a pull request  to include that into the codebase.  This description assumes that this is already done._
 If you can't wait - please find the file attached. 
