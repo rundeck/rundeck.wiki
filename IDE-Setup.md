@@ -15,7 +15,7 @@ Anyway using Eclipse + Groovy plugin might give you the similar comfort.
 ### Setup steps (core):
 
 1. For the dtolabs/rundeck on the github site 
-2. Clone you forked project, add the upstream project, fech all 
+2. Clone you forked project, add the upstream project, fetch all 
 branches, create a tracking branch from the upstreak and create a topic 
 branch for your dev work. 
        git clone g...@github.com:<youruser>/rundeck.git 
@@ -83,3 +83,20 @@ Happy Coding
 Please feel free to give me your feedback if something didn't work for you. 
 / 
 / 
+
+## Springsource Tool Suite (alternative)
+There is an other option on setting up STS 2.6.0 (tried on Mac OS X 10.6.4)
+1. Install MacPorts and make
+2. Install STS 2.6.0 with Grails and Groovy support
+3. Checkout the source 
+4. Build from Terminal with make (should complete successfully)
+5. Start STS, import "core", "rundeck-app" (Import existing projects into workspace, with copy into workspace option)
+6. rundeck-app: remove all GRAILS_HOME dependencies from Java build path under "Preferences/Java build path"
+7. rundeck-app: configure GRAILS 1.2.0 under "Preferences/Grails"
+8. rundeck-app: Groovy -> Add Groovy libraries to classpath
+9. rundeck-app: Grails Tools -> Enable dependency management
+10. rundeck-app: Grails Tools -> Refresh dependencies
+11. rundeck-app: Run -> Grails-Command (run-app)
+12. Ignore exceptions, stop execution.
+13. Go to "Run Configurations…", replace Grails Command from "run-app" to "-Drdeck.base=<rundeck_installation_dir, e.g. ~/rundeck-installation> -Djava.security.auth.login.config=<path_to_jaas.conf, e.g. ~/rundeck-installation/server/exp/webapp/WEB-INF/jaas.conf> run-app"
+14. Run - now runback is available under http://localhost:8080/rundeck. Login using admin/admin account.
