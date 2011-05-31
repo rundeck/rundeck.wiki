@@ -4,9 +4,10 @@ Information on development process...
 Branches
 --------
 
-* [master] - latest release branch (1.0)
 * [development] - cutting edge development, please branch from here if you wish to submit patches
-* [release-1.1] - 1.1 release path - open until final bugs are completed and 1.1 is released. it will be merged to master at that point
+* [release-x.y] - x.y release path - open until final bugs are completed and x.y is released. it will be merged to master at that point (releases)
+* [maint-x.y] - x.y maintenance path
+* [master] - latest release branch
 
 Other branches are transient at this time.
 
@@ -23,3 +24,16 @@ Notes on performing release for version x.y
 6. build from master and release x.y
 7. copy generated docs to docs/x.y on rundeck.org site
 8. copy distribution files to github downloads
+
+Maintenance
+-------
+
+Notes on maintenance branches for version x.y
+
+1. create maint-x.y branch from release tag branch (e.g. tag "v1.2")
+2. update version numbers
+3. dev, build, test
+4. *perform bugfix merges separately to the development/release branches as appropriate* (not to master)
+5. tag release vx.y
+6. build from tag vx.y and release x.y
+7,8: as above
