@@ -90,7 +90,8 @@ There is an other option on setting up STS 2.6.0 (tried on Mac OS X 10.6.4)
 1. Install MacPorts and make   
 2. Install STS 2.6.0 with Grails and Groovy support   
 3. Checkout the source   
-4. Build from Terminal with make (should complete successfully)   
+4. Build from Terminal with make (should complete successfully)
+  4.1. Please note, that if behind a proxy you should use $RUNDECK_CHECKOUT/build/local/grails-1.2.0/bin/grails set-proxy (or add-proxy) to configure the proxy - otherwise it may not compile.
 5. Start STS, import "core", "rundeck-app" (Import existing projects into workspace, with copy into workspace option)   
 6. rundeck-app: remove all GRAILS_HOME dependencies from Java build path under "Preferences/Java build path"   
 7. rundeck-app: configure GRAILS 1.2.0 under "Preferences/Grails"   
