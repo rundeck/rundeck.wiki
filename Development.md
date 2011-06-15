@@ -28,12 +28,15 @@ Notes on performing release for version x.y
 Maintenance
 -------
 
-Notes on maintenance branches for version x.y
+Notes on maintenance branches for version x.y(.z)
 
 1. create maint-x.y branch from release tag branch (e.g. tag "v1.2")
-2. update version numbers
-3. dev, build, test
-4. *perform bugfix merges separately to the development/release branches as appropriate* (not to master)
-5. tag release vx.y
-6. build from tag vx.y and release x.y
-7,8: as above
+2. create release-x.y.z branch from maint-x.y
+3. update version numbers
+4. dev, build, test
+5. *perform bugfix merges separately to downstream development/release branches as appropriate* (not to master)
+6. merge release-x.y.z into maint-x.y
+7. tag release vx.y.z
+8. build from tag vx.y.z and release x.y.z
+9. as above
+10. as above
