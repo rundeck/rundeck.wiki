@@ -6,6 +6,8 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 ## Development info
 
 * [[Development]] process
+* [[Developer Guidelines]]
+* [[Building and Testing]]
 * [[Noah integration]] with rundeck
 
 ## Proposals
