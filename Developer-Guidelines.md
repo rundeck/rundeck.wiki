@@ -1,4 +1,8 @@
-Here are some Guidelines to follow before submitting pull requests to RunDeck. (Borrowing from [ThinkUp's Pull Request Checklist](https://github.com/ginatrapani/thinkup/wiki/Developer-Guide:-Pull-Request-Checklist)).
+If you have a patch or pull request for us, thank you!  
+
+The more of these guidelines you can follow, the easier (and faster) it is for us to evaluate your code and incorporate it into the development branch.
+
+(Borrowing from [ThinkUp's Pull Request Checklist](https://github.com/ginatrapani/thinkup/wiki/Developer-Guide:-Pull-Request-Checklist)):
 
 2. Make sure you can perform a full build and that the tests all pass. (See [[Building and Testing]])
 
