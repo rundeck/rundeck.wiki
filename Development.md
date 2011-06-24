@@ -1,5 +1,10 @@
-Information on development process...
+Information on RunDeck Development
+-----
 
+* [[Developer Guidelines]] - For information about submitting pull requests
+* [[Building and Testing]] - For information about building and running tests.
+
+Information on git branches and release process is below:
 
 Branches
 --------
