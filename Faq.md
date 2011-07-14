@@ -42,7 +42,7 @@ Ultimately, we want to create a tool that is simple to use for the end user of t
 ## How is it different from Jenkins?
 
 Rundeck is not a continuous integration server.
-At a high level, Rundeck shares some features with Jenkins since both are able to provide a self serve job interface to automate routine procedures. Rundeck and Jenkins and also both execute shell scripts on remote nodes to facilitate deployment tasks. 
+At a high level, Rundeck shares some features with Jenkins since both are able to provide a self serve job interface to automate routine procedures. Rundeck and Jenkins are also able to execute shell scripts on remote nodes to facilitate deployment tasks. Rundeck's built-in support for pluggable remote command execution is a key differentiator.
 
 It really comes down to use case. Rundeck is meant as job console for the operations group and is geared to work with that ecosystem of tools. 
 
