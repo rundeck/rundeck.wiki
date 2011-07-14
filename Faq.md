@@ -46,7 +46,7 @@ At a high level, Rundeck shares some features with Jenkins since both are able t
 
 It really comes down to use case. Rundeck is meant as job console for the operations group and is geared to work with that ecosystem of tools. 
 
-The [https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin](jenkins-rundeck plugin) really demonstrates how complimentary the two tools actually are. 
+The [jenkins-rundeck plugin](https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin) really demonstrates how complimentary the two tools actually are in a continuous deployment tool chain. Jenkins handling the build end of the CI loop and triggering Rundeck to provide distributed orchestration across the deployment management tool chain.
 
 # Interoperability
 
