@@ -55,6 +55,10 @@ We have have recently begun testing on Windows.
 
 Yes, RunDeck server can be configured to use SSL. Consult the Security section in the manual. [http://rundeck.org/docs/RunDeck-Guide.html#configuring-rundeck-for-ssl](http://rundeck.org/docs/RunDeck-Guide.html#configuring-rundeck-for-ssl)
 
+## Can I integrate to LDAP/ActiveDirectory?
+
+Yes, Rundeck can be configured to authenticate to an LDAP directory service. See [http://rundeck.org/docs/RunDeck-Guide.html#managing-logins](http://rundeck.org/docs/RunDeck-Guide.html#managing-logins).
+
 # Technical
 
 ## Where are 3rd party resource model providers?
