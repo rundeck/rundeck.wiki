@@ -6,7 +6,7 @@ RunDeck is cross-platform open source software that helps you automate ad-hoc an
 
 ## Licensing and Pricing
 
-Rundeck software is free and completely open source. It's licensed under the terms of the [Apache 2.0](http://www.apache.org/licenses/LICENSE-2.0.html). There are no hidden "gotchas" or some other "enterprise" version that you must pay for, everything we do is free open source software. Download it. Try it. Use it. If you find value in it and would like to actively participate in the project, introduce yourself on the mailing list.
+Rundeck software is free and completely open source. It's licensed under the terms of the [Apache 2.0](http://www.apache.org/licenses/LICENSE-2.0.html). There are no hidden "gotchas" or some other "enterprise" version that you must pay for, all of Rundeck is free open source software. Download it. Try it. Use it. If you find value in it and would like to actively participate in the project, introduce yourself on the mailing list or the IRC channel.
 
 ## Where do I log bugs?
 
@@ -14,7 +14,7 @@ Bugs are tracked on the [Lighthouse tracker](http://rundeck.lighthouseapp.com/pr
 
 ## Where is the mailing list?
 
-At google groups: [http://groups.google.com/group/rundeck-discuss](http://groups.google.com/group/rundeck-discuss)
+Post messages to google groups: [http://groups.google.com/group/rundeck-discuss](http://groups.google.com/group/rundeck-discuss)
 
 ## Where is the IRC channel?
 
@@ -24,20 +24,20 @@ You can see the irc logs here: [http://irclog.rundeck.org](http://irclog.rundeck
 
 ## Where do I download development builds?
 
-Download a development build from our hudson instance here: [[http://build.rundeck.org]]
+Download a development build from our jenkins-ci instance here: [[http://build.rundeck.org]]
 
 ## How is it different than Puppet mcollective or Chef knife?
 
-There is some overlap between rundeck and [Puppet's mcollective](http://www.puppetlabs.com/mcollective/introduction/) and [Chef's knife](http://wiki.opscode.com/display/chef/Knife).  The three allow administrators to execute commands in a distributed environment. Each provides a mechanism to use metadata-level searches for defining targeted nodes. The three also provide levels of authorization, authentication and auditing. 
+There is some overlap between rundeck and [Puppet's mcollective](http://www.puppetlabs.com/mcollective/introduction/) and [Chef's knife](http://wiki.opscode.com/display/chef/Knife).  The three allow administrators to execute commands in a distributed environment, offering a form of real time control. Each provides a mechanism to use metadata-level searches for targeting remote nodes. The three also provide levels of authorization, authentication and auditing. 
 
 Rundeck has a few goals of its own though:
 
 * Firstly, we want to create an easy way to define routine sequences as "Job workflows" as a basis for runbook automation solutions.
-* Secondly,  enable the integration of node and environment metadata sources as RunDeck "resource model providers".
+* Secondly,  enable the integration of node and environment metadata sources as RunDeck "resource model providers". In this way, Rundeck can use Puppet or Chef node data to drive remote execution.
 * Thirdly, evolve role-based access control definitions into a high level DSL that ties privilege level to resource model and workflow actions
-* Lastly, we plan on refactoring RunDeck to accept "dispatch providers" to delegate to tools like mcollective, knife and others for cross tool execution. 
+* Lastly, to develop Rundeck into a plugin system supporting the concept of "dispatch providers" to delegate to tools like mcollective, knife, func, fabric, PsExec and others for cross tool execution. 
 
-Ultimately, we want to create a tool that is simple to use for the end user of the automated process.
+Ultimately, we want to create a tool that is simple to use for the end user of the automated process yet be flexible enough to complement existing tool chains.
 
 # Interoperability
 
@@ -46,7 +46,7 @@ Ultimately, we want to create a tool that is simple to use for the end user of t
 We're designing RunDeck to work on unix flavors and windows. This assumes the commands you execute can run on the targeted host.
 
 ## What operating systems does RunDeck run on?
-Currently, we test on Linux and MacOSX. It should work on Solaris and BSD. 
+Currently, we test on Linux (Redhat, Centos, Ubuntu), Solaris x86, MacOSX. It should work on BSD. 
 We have have recently begun testing on Windows.
 
 # Security
