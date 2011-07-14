@@ -39,6 +39,15 @@ Rundeck has a few goals of its own though:
 
 Ultimately, we want to create a tool that is simple to use for the end user of the automated process yet be flexible enough to complement existing tool chains.
 
+## How is it different from Jenkins?
+
+Rundeck is not a continuous integration server.
+At a high level, Rundeck shares some features with Jenkins since both are able to provide a self serve job interface to automate routine procedures. Rundeck and Jenkins and also both execute shell scripts on remote nodes to facilitate deployment tasks. 
+
+It really comes down to use case. Rundeck is meant as job console for the operations group and is geared to work with that ecosystem of tools. 
+
+The [https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin](jenkins-rundeck plugin) really demonstrates how complimentary the two tools actually are. 
+
 # Interoperability
 
 ## Is RunDeck cross-platform?
