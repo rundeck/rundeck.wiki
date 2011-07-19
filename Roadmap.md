@@ -22,12 +22,14 @@ Rundeck is meant to be an operations console to define and manage automation in 
     * Retry (w/ threshold), pre-, post-condition workflows
     * Job iteration and step concurrency
 
-* Node execution
+* Cloud node execution
+    * Part of project setup
     * Highlight filtered console output
     * Execution search include all output
 
-* Node provider
-    * Plugin system
+* Cloud node provider
+    * Part of project setup
+    * Plugin system to resource model source
     * Merging and mapping multiple sources
 
 * Standalone
