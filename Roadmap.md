@@ -19,7 +19,7 @@ User feedback is the primary driver to prioritizing features. The following list
     * Snippets can come from ad hoc command history
 
 * Workflow
-    * Pluggable workflow steps
+    * Workflow step plugin - Exposes new types of actions along w/ needed widgetry
     * Data share between steps
     * Configurable queue and semaphore
     * Retry (w/ threshold), pre-, post-condition workflows
