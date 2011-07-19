@@ -6,6 +6,8 @@ Rundeck is meant to be an operations console to define and manage automation in 
 
 ## Features
 
+User feedback is the primary driver to prioritizing features. The following lists describe what we have in mind for future releases.
+
 * Monitoring and statistics
     * Generate job execution data to a stats collection agent
     * Consume operational state about nodes from monitoring collection stations
