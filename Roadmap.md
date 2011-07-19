@@ -44,3 +44,6 @@ Rundeck is meant to be an operations console to define and manage automation in 
 * Packaging
     * Debian, Solaris, Windows packaging and service management
     * Chef, Puppet support
+
+* Build
+    * Simplified (and unified) build process and tooling
