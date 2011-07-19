@@ -47,7 +47,7 @@ User feedback is the primary driver to prioritizing features. The following list
 * Help
     * Contextual help system in GUI
 
-* Packaging
+* Packaging and installation
     * Debian, Solaris, Windows packaging and service management
     * Chef, Puppet support for installation
 
