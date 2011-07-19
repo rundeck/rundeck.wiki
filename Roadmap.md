@@ -9,9 +9,9 @@ Rundeck is meant to be an operations console to define and manage automation in 
 User feedback is the primary driver to prioritizing features. The following lists describe what we have in mind for future releases.
 
 * Monitoring and statistics
-    * Generate job execution data to a stats collection agent
+    * Forward job execution data to a stats collection agent
     * Consume operational state about nodes from monitoring collection stations
-    * Alarm response trigger Rundeck action (execute job or ad hoc command)
+    * Alarm responses trigger Rundeck action (execute job or ad hoc command)
 
 * Snippets
     * Bundles of boiler plate command strings searchable by description, too
