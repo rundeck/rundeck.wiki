@@ -33,7 +33,7 @@ Rundeck is meant to be an operations console to define and manage automation in 
     * Merging and mapping multiple sources
 
 * Standalone
-    * “headless” mode – “dispatch” and “run” tools – requires support for exec’ing workflows outside of a running server context. Eases integration inside closed virtual environments like Vagrant (patrick dubois)
+    * “headless” mode – “dispatch” and “run” tools – requires support for exec’ing workflows outside of a running server context. Eases integration inside closed virtual environments like Vagrant
 
 * Security 
     * Simplified access control policy
