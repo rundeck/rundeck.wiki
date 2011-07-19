@@ -26,7 +26,7 @@ User feedback is the primary driver to prioritizing features. The following list
     * Job iteration and step concurrency
 
 * Node execution
-    * Part of project setup, configures to the compute service remote command execution service
+    * Part of project setup, configures to the compute service remote command execution capability
     * Highlight filtered console output
     * Execution search include all output
 
