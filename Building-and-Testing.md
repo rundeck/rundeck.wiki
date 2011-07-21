@@ -35,6 +35,40 @@ To build the .deb
 
     make deb
 
+Building using an HTTP proxy
+----
+
+The RunDeck requires access to the internet, but it is possible to use an HTTP proxy instead of direct internet access.
+
+* Requires: UNIX or Linux system, bash, GNU make, wget, Java 5 or 6
+* no git required
+
+In a nutshell, set the `http_proxy` and `https_proxy` environment variables appropriately, then download a tarball from github (which sidesteps the need to use a proxy for git), then build.
+
+In more detail:
+
+    # Download and unpack the tarball. Replace Proxy URLs appropriately.
+    # You can also use a tarball from a different revision or tag.
+    http_proxy=http://172.16.123.1:80 https_proxy=http://172.16.123.1:80 wget https://github.com/dtolabs/rundeck/tarball/v1.3 -O - | tar xvz
+    # NOTE: on CentOS 5 add --no-check-certificate because github's CA is not in the
+    # (quite old) root cert set in CentOS 5. Or, update the root certs.
+    http_proxy=http://172.16.123.1:80 https_proxy=http://172.16.123.1:80 wget --no-check-certificate https://github.com/dtolabs/rundeck/tarball/v1.3 -O - | tar xvz
+
+    # At this point there should be a directory called: dtolabs-rundeck-<git revision>
+    cd dtolabs-rundeck-*
+
+    # Run the build
+    # On Debian or Ubuntu:
+    JAVA_HOME=/usr/lib/jvm/java-6-openjdk http_proxy=http://172.16.123.1:80 make
+    # OR: On CentOS:
+    JAVA_HOME=/usr/lib/jvm/java-1.6.0 http_proxy=http://172.16.123.1:80 make
+
+    # After build completes, copy the launcher into a working directory and start it
+    mkdir ~/rundeck
+    cp rundeckapp/target/rundeck-launcher-1.3.0.jar ~/rundeck
+    cd ~/rundeck
+    java -jar rundeck-launcher-1.3.0.jar
+
 Component builds
 ----
 
