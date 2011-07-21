@@ -91,7 +91,7 @@ Testing
 To perform tests on the components:
 
 * core: use gradle check: `cd core; ./gradlew check`
-    * to test a single test class, use `./gradlew -Dtestcase=classname test:single`
+    * to test a single test class, use `./gradlew -Dtest.single=classname test`
 * rundeckapp: use grails test-app: `cd rundeckapp; grails test-app`
     * to test a single unit or integration test such as "MyDomainTests", use: `grails test-app MyDomain :unit` or `grails test-app MyDomain :integration`.
 
