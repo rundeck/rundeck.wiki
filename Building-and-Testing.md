@@ -38,7 +38,7 @@ To build the .deb
 Building using an HTTP proxy
 ----
 
-The RunDeck requires access to the internet, but it is possible to use an HTTP proxy instead of direct internet access.
+Building RunDeck requires access to the internet, but it is possible to use an HTTP proxy instead of direct internet access.
 
 * Requires: UNIX or Linux system, bash, GNU make, wget, Java 5 or 6
 * no git required
