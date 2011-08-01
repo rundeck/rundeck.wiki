@@ -2,6 +2,7 @@ Information on RunDeck Development
 -----
 
 * [[Developer Guidelines]] - For information about submitting pull requests
+* [[Obtaining Source]] - For how to get a copy of the RunDeck source code.
 * [[Building and Testing]] - For information about building and running tests.
 
 Information on git branches and release process is below:
