@@ -11,6 +11,7 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 * [[Noah integration]] with rundeck
 
 ## Misc
+* [[Plugins]] for RunDeck 1.3+
 * [[Resource-model-providers]]
 * [[Node Filter and Summary]]
 * Musings: [[Ad hoc Decks]], [[Card game metaphor]], [[Embedded Job]]
