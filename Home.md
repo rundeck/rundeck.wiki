@@ -12,6 +12,7 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 
 ## Misc
 * [[Plugins]] for RunDeck 1.3+
+* [[Screencasts]]
 * [[Resource-model-providers]]
 * [[Node Filter and Summary]]
 * Musings: [[Ad hoc Decks]], [[Card game metaphor]], [[Embedded Job]]
