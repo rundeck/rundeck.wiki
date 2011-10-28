@@ -28,8 +28,10 @@ Notes on performing release for version x.y
 4. merge to master
 5. tag release vx.y
 6. build from master and release x.y
-7. copy generated docs to docs/x.y on rundeck.org site
-8. copy distribution files to github downloads
+7. copy distribution files to github downloads
+8. update rundeck-docs repo [[Rundeck-docs]]
+9. update rundeck.org site with github pages [[Rundeck-site]]
+10. update rundeck.org site with rpms for yum repo [[Rundeck-repo]]
 
 Maintenance
 -------
@@ -44,5 +46,4 @@ Notes on maintenance branches for version x.y(.z)
 6. merge maint-x.y.z into maint-x.y
 7. tag release vx.y.z: `git tag -a vx.y.z`
 8. build from tag vx.y.z and release x.y.z
-9. as above
-10. as above
+9. copy dist files and update site as above
