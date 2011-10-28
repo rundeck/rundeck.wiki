@@ -1,5 +1,10 @@
-Howto update the rundeck-docs repo with latest docs
-----
+### About
+
+The rundeck docs are stored in the [rundeck-docs](https://github.com/dtolabs/rundeck-docs) repository.
+
+Each version is stored in a branch named "docsX.Y"
+
+### Howto update the rundeck-docs repo with latest docs
 
 clone rundeck-docs repo:
 
