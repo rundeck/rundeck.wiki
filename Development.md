@@ -25,13 +25,14 @@ Notes on performing release for version x.y
 1. create release-x.y branch from development
 2. update version numbers
 3. build and test release candidate version
-4. merge to master
-5. tag release vx.y
-6. build from master and release x.y
-7. copy distribution files to github downloads
-8. update rundeck-docs repo [[Rundeck-docs]]
-9. update rundeck.org site with github pages [[Rundeck-site]]
-10. update rundeck.org site with rpms for yum repo [[Rundeck-repo]]
+4. update RELEASE.md file with release notes
+5. merge to master
+6. tag release vx.y
+7. build from master and release x.y
+8. copy distribution files to github downloads
+9. update rundeck-docs repo [[Rundeck-docs]]
+10. update rundeck.org site with github pages [[Rundeck-site]]
+11. update rundeck.org site with rpms for yum repo [[Rundeck-repo]]
 
 Maintenance
 -------
