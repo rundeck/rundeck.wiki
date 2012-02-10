@@ -16,17 +16,18 @@ We will create a submodule in the gh-pages, containing the docsX.Y branch of [[R
 
     **Important**: use the "Git Read-Only" URL: `git://github.com/dtolabs/rundeck-docs.git`
 
-        mkdir X.Y
-        cd X.Y
-        git init
-        git remote add origin git://github.com/dtolabs/rundeck-docs.git
+        git submodule add -b docsX.Y git://github.com/dtolabs/rundeck-docs.git X.Y
+        git add X.Y
+
+3. If you are going to make this version into the "latest" available on the site, also update the "docs" submodule
+
+        cd docs
         git fetch origin docsX.Y:docsX.Y
         git checkout docsX.Y
         cd ..
+        git add docs
 
-3. Now add the subdirectory as a submodule:
+4. Commit and push the changes
 
-        git submodule add git://github.com/dtolabs/rundeck-docs.git X.Y
-        git add X.Y
         git commit -m "Added docs version X.Y"
         git push origin gh-pages
