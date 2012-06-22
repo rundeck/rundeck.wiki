@@ -1,8 +1,8 @@
 ### About
 
-The rundeck.org site is stored in the gh-pages branch of dtolabs/rundeck.
+The repo.rundeck.org site is stored in the gh-pages branch of dtolabs/repo.rundeck.org.
 
-The yum repository defines the release repo at `http://rundeck.org/repo/rundeck/1/release`
+The yum repository defines the release repo at `http://repo.rundeck.org/repo/rundeck/1/release`
 
 We will add a new set of rpms to the repo directory in the gh-pages branch, and use `createrepo` to update it.
 
