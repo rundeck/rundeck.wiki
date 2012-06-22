@@ -3,22 +3,23 @@ There are several top-level targets for a full RunDeck build, but there are also
 Requirements:
 
 * Java 5.  Make sure `JAVA_HOME` is set.
-* GNU Make
+* GNU Make, or maven2
 
 RunDeck is composed of these components:
 
-* core - located in `core/`.  Build system: [gradle](http://gradle.org)
-* plugins - located in `plugins/`. Build system: [gradle](http://gradle.org) (Depends on *core*)
-* rundeckapp - located in `rundeckapp/`. Build system: [grails](http://grails.org). (Depends on *core*,*plugins*)
+* core - located in `core/`.  Build system: [gradle](http://gradle.org) or maven2
+* plugins - located in `plugins/`. Build system: [gradle](http://gradle.org) or maven2 (Depends on *core*)
+* rundeckapp - located in `rundeckapp/`. Build system: [grails](http://grails.org) or maven2/grails. (Depends on *core*,*plugins*)
 * docs - located in `docs/`. Build system: GNU Make, [pandoc](http://johnmacfarlane.net/pandoc/). *optional*
+* rundeck-laucher - located in `rundeck-launcher/`. Build system: gradle or maven2
 
 Gradle based build components already include the "gradle wrapper" so they do not require a local gradle installation.  You can use the `gradlew` or `gradlew.bat` scripts that are included.
 
-Grails uses version 1.2.0. 
+Maven2 can be used to build the entire project, except for the docs.
 
-The `build.sh` script can build `core` and `rundeckapp`, and will download all build dependencies for your (grails & jetty).
+Grails uses version 1.3.7. 
 
-The top-level build system is GNU Make combined with a Bash script.
+The top-level build system is GNU Make or maven2.  The Makefile separately invokes gradle to build the subcomponents as well as the docs. The top-level maven2 pom.xml will build the entire project except for the docs.
 
 Performing a Full Build
 ---------
@@ -35,12 +36,18 @@ To build the .deb
 
     make deb
 
+---
+
+To use Maven2, make sure you set the MAVEN_OPTS environment variable to allocate enough RAM:
+
+    MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=192m" mvn clean package
+
 Building using an HTTP proxy
 ----
 
 Building RunDeck requires access to the internet, but it is possible to use an HTTP proxy instead of direct internet access.
 
-* Requires: UNIX or Linux system, bash, GNU make, wget, Java 5 or 6
+* Requires: UNIX or Linux system, bash, GNU make, wget, Java 6
 * no git required
 
 In a nutshell, set the `http_proxy` and `https_proxy` environment variables appropriately, then download a tarball from github (which sidesteps the need to use a proxy for git), then build.
@@ -72,9 +79,12 @@ In more detail:
 Component builds
 ----
 
-* core : either use the `build.sh` script: `./build.sh rundeck_core`, or use gradle directly: `cd core; ./gradlew clean build`
+* core : use gradle directly: `cd core; ./gradlew clean build`
 * plugins: use gradle: `cd plugins; ./gradlew`. (Depends on *core*)
-* rundeckapp: either use the `build.sh` script: `./build.sh rundeckapp`, or use grails directly. Set your `GRAILS_HOME` env variable to a Grails 1.2.0 installation.  Then perform: `cd rundeckapp; grails prod build-launcher`.  (Depends on *core*,*plugins*)
+* rundeckapp: use grails directly. Set your `GRAILS_HOME` env variable to a Grails 1.3.7 installation.  Then perform: `cd rundeckapp; grails prod war`.  (Depends on *core*,*plugins*)
+* rundeck-launcher: use gradle. `cd rundeck-launcher; ./gradlew clean build`  (Depends on *core*,*plugins*,*rundeckapp*)
+
+Maven can also be used for all of the component directories.
 
 Building Documentation
 ----
@@ -94,6 +104,8 @@ To perform tests on the components:
     * to test a single test class, use `./gradlew -Dtest.single=classname test`
 * rundeckapp: use grails test-app: `cd rundeckapp; grails test-app`
     * to test a single unit or integration test such as "MyDomainTests", use: `grails test-app MyDomain :unit` or `grails test-app MyDomain :integration`.
+
+Maven can also be used for all of the component directories.
 
 API Testing
 ------
