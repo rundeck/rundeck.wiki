@@ -74,3 +74,6 @@ Yes, Rundeck can be configured to authenticate to an LDAP directory service. See
 
 The list is kept here: [https://github.com/dtolabs/rundeck/wiki/Resource-model-providers](https://github.com/dtolabs/rundeck/wiki/Resource-model-providers)
 
+## How do I configure multiple authentication mechanisms?
+
+You can use multiple JAAS loginmodule configurations within a single named JAAS configuration.  See [[Multiple Authentication Modules]]
