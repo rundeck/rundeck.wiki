@@ -10,7 +10,7 @@ Rundeck software is free and completely open source. It's licensed under the ter
 
 ## Where do I log bugs?
 
-Bugs are tracked on the [Lighthouse tracker](http://rundeck.lighthouseapp.com/projects/59277-development/overview).
+Bugs are tracked on [Github Issues](https://github.com/dtolabs/rundeck/issues).
 
 ## Where is the mailing list?
 
@@ -73,5 +73,4 @@ Yes, Rundeck can be configured to authenticate to an LDAP directory service. See
 ## Where are 3rd party resource model providers?
 
 The list is kept here: [https://github.com/dtolabs/rundeck/wiki/Resource-model-providers](https://github.com/dtolabs/rundeck/wiki/Resource-model-providers)
-
 
