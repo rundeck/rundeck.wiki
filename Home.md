@@ -8,6 +8,7 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 * [[Development]] process
 * [[Developer Guidelines]]
 * [[Building and Testing]]
+* [[IDE Development Environment]]
 * [[Noah integration]] with rundeck
 
 ## Misc
@@ -16,5 +17,4 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 * [[Resource-model-providers]]
 * [[Node Filter and Summary]]
 * Musings: [[Ad hoc Decks]], [[Card game metaphor]], [[Embedded Job]]
-
 
