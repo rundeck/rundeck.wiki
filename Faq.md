@@ -77,3 +77,23 @@ The list is kept here: [https://github.com/dtolabs/rundeck/wiki/Resource-model-p
 ## How do I configure multiple authentication mechanisms?
 
 You can use multiple JAAS loginmodule configurations within a single named JAAS configuration.  See [[Multiple Authentication Modules]]
+
+## How do I configure a SMTP server for email notifications?
+
+You can add configuration to the Rundeck-config.properties file, using the config settings shown under the [Grails Mail Plugin](http://grails.org/plugin/mail) "Configuration" section.
+
+Since the default rundeck config file is Java ".properties" format, you will either have to flatten the config hierarchy shown in that document .e.g "grails.mail.host=hostname", or convert your Rundeck config file to Groovy format, and specify the right config file location at Rundeck startup.
+
+To convert to groovy format, make sure you put quotes around all string values, but it is not necessary for true/false or numbers.
+
+    #java properties format
+    some.property=value 
+
+    //groovy format:
+    some.property="value"
+
+To specify a new config file location:
+
+For the launcher, place the file in the `$BASEDIR/server/config` dir, and specify `-Drundeck.config.name=rundeck-config.groovy` when you run the launcher.
+
+For the rpm/deb, specify a `-Drundeck.config.location=/path/to/rundeck-config.groovy` in the `/etc/rundeck/profile` JVM arguments. Or if you are using just the war file, put that in the `$CATALINA_OPTS` if you are deploying the war to Tomcat for example.
