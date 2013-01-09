@@ -27,5 +27,6 @@ User feedback is the primary driver to prioritizing features. The following list
 * Debian, Solaris, Windows packaging and service management
 * Chef, Puppet support for installation
 
-### Build
-* Simplified (and unified) build process and tooling
+### Technology updates
+* Upgrade to Grails 2.x
+* Upgrade dev tools: gradle, junit
