@@ -12,14 +12,13 @@ At time of writting this, no native windows packaging exists for Rundeck so setu
 
 1. Install Powershell if it isn't there already
 2. Install the Java Runtime Environment (JRE)
-3. Install the Rundeck launcher jar to $HOME/Documents/rerun
+3. Install the Rundeck launcher jar
 4. Create a sheduled task to run Rundeck at login
 5. Create a test powershell script
 6. Set machine to auto login
 7. Create Rundeck job to invoke test powershell script
 8. Create firewall rule to open Rundeck's port 4440
-9. Optional setup
-10. Test solution
+9. Test solution
 
 ## Install Powershell
 
@@ -27,6 +26,40 @@ This solution was developed on Windows 8 largely because the scheduling and conf
 
 * [PowerShell 3.0 with WMF](http://technet.microsoft.com/en-us/library/hh847837.aspx)
 * [Windows Management Framework 2.0](http://support.microsoft.com/kb/968929)
+
+### Optional Powershell setup
+
+Powershell is not configured to run by default.  This solution does not require the system policy to be modified to work, but Powershell is a very nice way to setup machines.  If you are on a development machine, this will be useful to have.  From the "cmd.exe" prompt, you can start the interactive powershell environment by typing "powershell_ise", then you can type in the following commands...
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope LocalMachine
+mkdir $HOME/Documents/WindowsPowerShell
+```
+
+## Install the Java Runtime Environment
+
+Java is packaged for Windows and is available at [Java.COM](http://www.java.com/en/download/index.jsp).  If you are going to be using PowerShell, optionally extend your path to the new JRE directory by creating $(HOME)/Documents/WindowsPowerShell/profile.ps1.  profile.ps1 will get run when your PowerShell session starts.  PowerShell_ISE has a File->New menu to create files.
+
+    # Write-Host "Setting up profile"
+    $env:Path = "C:\Program Files (x86)\Java\jre7\bin;" + $env:Path
+    # java -version
+
+## Install the Rundeck Launcher jar
+
+Create a $(HOME)/Documents/rundeck directory and downlaod the rundeck launcher jar into the new directory from the Rundeck project [download page](http://rundeck.org/downloads.html).  You can run this powershell do do the work for you...
+
+```powershell
+mkdir $HOME/Documents/rundeck
+$client = new-object System.Net.WebClient
+$client.DownloadFile( http://download.rundeck.org/jar/rundeck-launcher-1.4.5.jar, $HOME/Documents/rundeck )
+```
+
+Create a test rundeck powershell startup script by doing File->New $HOME/Documents/rundeck/rundeck.ps1
+
+    Get-ExecutionPolicy
+    java -jar $HOME\Documents\rundeck\rundeck-launcher-1.4.5.jar
+
+After you save the file you can hit the green triangle "play" icon to run the script.  If you are getting privilege issues, you may need to restart/reboot.  Check the Get-ExecutionPolicy settings...  If all works, you can use a browser to navigate to [http://localhost:4440](http://localhost:4440) where Rundeck is running.
 
 # Workflow
 
