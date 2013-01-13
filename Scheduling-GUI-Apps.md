@@ -25,8 +25,8 @@ At time of writting this, no native windows packaging exists for Rundeck so setu
 
 This solution was developed on Windows 8 largely because the scheduling and configuration of Windows 8 is more complex than prior versions of Windows due to the inclusion of the tile based start screen (Metro) user interface.  Windows 8 and Windows Server 2012 comes with Powershell 3.0.  Older versions of Windows can install Windows Management Framework which will include either Powershell 3.0 or PowerShell 2.0.  Either version should work.
 
-[PowerShell 3.0 with WMF](http://technet.microsoft.com/en-us/library/hh847837.aspx)
-[Windows Management Framework 2.0](http://support.microsoft.com/kb/968929)
+* [PowerShell 3.0 with WMF](http://technet.microsoft.com/en-us/library/hh847837.aspx)
+* [Windows Management Framework 2.0](http://support.microsoft.com/kb/968929)
 
 # Workflow
 
