@@ -14,8 +14,8 @@ At time of writting this, no native windows packaging exists for Rundeck so setu
 2. Install the Java Runtime Environment (JRE)
 3. Install the Rundeck launcher jar
 4. Create a sheduled task to run Rundeck at login
-5. Create a test powershell script
-6. Set machine to auto login
+5. Set machine to auto login
+6. Create a test powershell script
 7. Create Rundeck job to invoke test powershell script
 8. Create firewall rule to open Rundeck's port 4440
 9. Test solution
@@ -56,11 +56,114 @@ $client.DownloadFile( http://download.rundeck.org/jar/rundeck-launcher-1.4.5.jar
 
 Create a test rundeck powershell startup script by doing File->New $HOME/Documents/rundeck/rundeck.ps1
 
-    Get-ExecutionPolicy
-    java -jar $HOME\Documents\rundeck\rundeck-launcher-1.4.5.jar
+```powershell
+Get-ExecutionPolicy
+java -jar $HOME\Documents\rundeck\rundeck-launcher-1.4.5.jar
+```
 
 After you save the file you can hit the green triangle "play" icon to run the script.  If you are getting privilege issues, you may need to restart/reboot.  Check the Get-ExecutionPolicy settings...  If all works, you can use a browser to navigate to [http://localhost:4440](http://localhost:4440) where Rundeck is running.
 
+# Schedule Rundeck to start at login
+
+Microsoft is going away from the "Startup Items" concept of the start button and going toward using a "Schedule Tasks" management utility.  There is an excellent article on Windows 8 and Schedule Tasks on [Tech Republic](http://www.techrepublic.com/blog/window-on-windows/make-windows-8-boot-straight-to-the-desktop/6976) which was followed to create a rundeck task to run at login.  Read and study the article.  You can either use the powershell script from the previous section or use old DOS syntax which does not require powershell.  You can either create the task manually or import the following task after editing the XML with appropriate directory changes for your system.
+
+```xml
+<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo>
+    <Date>2013-01-13T09:35:24.2174911</Date>
+    <Author>DTOWIN8\Lee</Author>
+    <Description>Rundeck workflow automation softare</Description>
+  </RegistrationInfo>
+  <Triggers>
+    <LogonTrigger>
+      <Enabled>true</Enabled>
+    </LogonTrigger>
+  </Triggers>
+  <Principals>
+    <Principal id="Author">
+      <UserId>DTOWIN8\Lee</UserId>
+      <LogonType>InteractiveToken</LogonType>
+      <RunLevel>LeastPrivilege</RunLevel>
+    </Principal>
+  </Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>true</DisallowStartIfOnBatteries>
+    <StopIfGoingOnBatteries>true</StopIfGoingOnBatteries>
+    <AllowHardTerminate>true</AllowHardTerminate>
+    <StartWhenAvailable>false</StartWhenAvailable>
+    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>
+    <IdleSettings>
+      <StopOnIdleEnd>true</StopOnIdleEnd>
+      <RestartOnIdle>false</RestartOnIdle>
+    </IdleSettings>
+    <AllowStartOnDemand>true</AllowStartOnDemand>
+    <Enabled>true</Enabled>
+    <Hidden>false</Hidden>
+    <RunOnlyIfIdle>false</RunOnlyIfIdle>
+    <DisallowStartOnRemoteAppSession>false</DisallowStartOnRemoteAppSession>
+    <UseUnifiedSchedulingEngine>false</UseUnifiedSchedulingEngine>
+    <WakeToRun>false</WakeToRun>
+    <ExecutionTimeLimit>P3D</ExecutionTimeLimit>
+    <Priority>7</Priority>
+  </Settings>
+  <Actions Context="Author">
+    <Exec>
+      <Command>"C:\Program Files (x86)\Java\jre7\bin\java.exe"</Command>
+      <Arguments>-jar C:\Users\Lee\Documents\rundeck\rundeck-launcher-1.4.5.jar</Arguments>
+    </Exec>
+  </Actions>
+</Task>
+```
+
+Reboot the system, login, and check to see if Rundeck has booted.
+
+## Configure Machine to Auto Login at boot
+
+Follow this blog on configuring your machine to [automatically login at boot](http://www.ghacks.net/2011/09/16/windows-8-how-to-automatically-log-on/).
+
+Reboot the system, and check to see if Rundeck has booted at login.
+
+## Create a test PowerShell script
+
+Now we will create a test PowerShell script which can control an application.  We'll just start internet explorer and open a few browser tabls to various websites.  Use PowerShell_ISE's File->New $(HOME)/Documents/Windows/PowerShell/ie.ps1 and enter the following commands...
+
+```powershell
+$ie = New-Object -ComObject InternetExplorer.Application
+$ie.Navigate2("www.yahoo.com")
+$ie.Navigate2("www.amazon.com",0x1000)
+$ie.Navigate2("www.facebook.com",0x1000)
+$ie.Navigate2("www.cnn.com",0x1000)
+$ie.Navigate2("www.etrade.com",0x1000)
+$ie.Visible = $true
+```
+If you have the ExecutionPolicy opened up, optionally run this script by clicking the green triangle "play" icon in PowerShell_ISE and you should see internet explorer statup and open several web tabs.  Close the browser window.
+
+# Create a Rundeck job to start a windows GUI app
+
+Open a browser to http://localhost:4440, and login to rundeck.  Test an ad hoc startup of internet explorer through rundeck by putting the following command into "command" form, editing the path to your ie.ps1 script and hitting run.
+
+```powershell
+powershell.exe -ExecutionPolicy Bypass -NoLogo -NonInteractive -NoProfile -WindowStyle Hidden -File C:\Users\Lee\Documents\WindowsPowerShell\ie.ps1
+```
+
+Switch to the desktop view if you are in Windows 8's tile view and you should see internet explorer start and several tabs open up.  The invokation of powershell has enough overloads to bypass a default security settings on powershell.  If this doesn't work, open up Set-ExecutionPolicy (see above) and run this in PowerShell_ISE.  Also try
+
+```powershell
+powershell.exe -File C:\Users\Lee\Documents\WindowsPowerShell\ie.ps1
+```
+
+Check for error messages and post on the Rundeck Internet Relay Chat room or to email.
+
+Navigate to the jobs tab (http://localhost:4440/jobs).  Click on "New Job" and use the normal procedure to save a job for later utilization.
+
+## Create firewall rule to open Rundeck's port 4440
+
+Rundeck runs on port 4440 by default and you will likely need to open the firewall to allow access to this port.  By its nature, rundeck allows "arbitrary execution of commands" which in secure computing is a very bad thing, so you will want to be very carefull about allowing both network access to rundeck and create very secure passwords.  Go carefully here.   Follow Microsoft's recommendation on [configuration of firewalls](http://windows.microsoft.com/en-US/windows-vista/Understanding-Windows-Firewall-settings).
+
+If remote access is needed test access from a remote machine to Rundeck on the windows machine.
+
 # Workflow
 
-Use the 
+Use the [Rundeck REST APIs](http://rundeck.org/docs/api/index.html#running-a-job) in workflow scripts to allow your Windows GUI based applications to participate in your enterprise workload automation scripts in rundeck.
