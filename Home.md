@@ -11,6 +11,10 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 * [[IDE Development Environment]]
 * [[Noah integration]] with rundeck
 
+## Windows Integration
+
+* [[Scheduling GUI Apps]] with rundeck
+
 ## Misc
 * [[Plugins]] for RunDeck 1.3+
 * [[Screencasts]]
