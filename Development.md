@@ -33,6 +33,7 @@ Notes on performing release for version x.y
 9. update rundeck-docs repo [[Rundeck-docs]]
 10. update rundeck.org site with github pages [[Rundeck-site]]
 11. update rundeck.org site with rpms for yum repo [[Rundeck-repo]]
+12. upload artifacts to sonatype nexus repo
 
 Maintenance
 -------
