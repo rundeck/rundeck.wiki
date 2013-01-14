@@ -26,7 +26,7 @@ Here is a minimal rundeck-config.properties file:
     #rss.enabled if set to true enables RSS feeds that are public (non-authenticated)
     grails.serverURL=http://myhostname:4440
     dataSource.dbCreate = update
-    dataSource.url = jdbc:hsqldb:file:/path/to/basedir/server/data/grailsdb;shutdown=true
+    dataSource.url = jdbc:h2:file:/path/to/basedir/server/data/grailsdb
 
     #note, make sure this is set to "true" if you are using Oracle or Mysql
     rundeck.v14.rdbsupport=false
