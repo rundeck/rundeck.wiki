@@ -18,7 +18,6 @@ At time of writting this, no native windows packaging exists for Rundeck so setu
 6. Create a test powershell script
 7. Create Rundeck job to invoke test powershell script
 8. Create firewall rule to open Rundeck's port 4440
-9. Test solution
 
 ## Install Powershell
 
@@ -125,7 +124,7 @@ Reboot the system, login, and check to see if Rundeck has booted.
 
 Follow this blog on configuring your machine to [automatically login at boot](http://www.ghacks.net/2011/09/16/windows-8-how-to-automatically-log-on/).
 
-Reboot the system, and check to see if Rundeck has booted at login.
+Reboot the system, and check to see if Rundeck has booted at login.  It takes a few minutes to get scheduled so you will have to wait a bit.
 
 ## Create a test PowerShell script
 
