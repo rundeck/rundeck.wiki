@@ -10,14 +10,12 @@ clone rundeck-docs repo:
 
     git clone git@github.com:dtolabs/rundeck-docs.git
 
-Download rundeck-launcher-x.y.jar from [Rundeck Downloads][1]
-
-  [1]:https://github.com/dtolabs/rundeck/downloads
+Download or build `rundeck-docs-x.y.zip`
 
 Extract docs and upload new branch:
 
     cd rundeck-docs
-    sh load.sh ../rundeck-launcher-x.y.jar x.y
+    sh load.sh ../rundeck-docs-x.y.zip x.y
     git commit -m "Added docs for version x.y"
     git push origin docsx.y
 
