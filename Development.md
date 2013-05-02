@@ -25,7 +25,7 @@ Notes on performing release for version x.y
 1. create release-x.y branch from development
 2. update version numbers
 3. build and test release candidate version
-4. update RELEASE.md file with release notes
+4. update RELEASE.md file with release notes, thank contributors
 5. merge to master
 6. tag release vx.y
 7. build from master and release x.y
