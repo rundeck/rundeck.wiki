@@ -3,12 +3,12 @@ Howto update rundeck.org site with new docs
 
 We will create a submodule in the gh-pages, containing the docsX.Y branch of [[Rundeck-docs]] repository.
 
-1. Checkout/clone the gh-pages branch of dtolabs/rundeck
+1. Checkout/clone the gh-pages branch of dtolabs/rundeck-ghpages
 
         mkdir rundeck-pages
         cd rundeck-pages
         git init
-        git remote add origin git@github.com:dtolabs/rundeck.git
+        git remote add origin git@github.com:dtolabs/rundeck-ghpages.git
         git fetch origin gh-pages:gh-pages
         git checkout gh-pages
 
