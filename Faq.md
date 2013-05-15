@@ -97,3 +97,13 @@ To specify a new config file location:
 For the launcher, place the file in the `$BASEDIR/server/config` dir, and specify `-Drundeck.config.name=rundeck-config.groovy` when you run the launcher.
 
 For the rpm/deb, specify a `-Drundeck.config.location=/path/to/rundeck-config.groovy` in the `/etc/rundeck/profile` JVM arguments. Or if you are using just the war file, put that in the `$CATALINA_OPTS` if you are deploying the war to Tomcat for example.
+
+## I get this error after upgrading "error instantiating centralDispatcher class: com.dtolabs.client.services.RundeckCentralDispatcher"
+
+If you upgrade from a 1.3.x install to a 1.5 or later install, you may see this error.
+
+The solution is to change the value of the `framework.centraldispatcher.classname` in the `framework.properties` configuration file to this:
+
+    framework.centraldispatcher.classname = com.dtolabs.client.services.RundeckAPICentralDispatcher
+
+The old class implementation changed to use the API in 1.4, and was removed in 1.5.
