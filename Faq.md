@@ -84,7 +84,19 @@ You can add configuration to the Rundeck-config.properties file, using the confi
 
 Since the default rundeck config file is Java ".properties" format, you will either have to flatten the config hierarchy shown in that document .e.g "grails.mail.host=hostname", or convert your Rundeck config file to Groovy format, and specify the right config file location at Rundeck startup.
 
-To convert to groovy format, make sure you put quotes around all string values, but it is not necessary for true/false or numbers.
+## How do I convert my Rundeck config file to groovy?
+
+The groovy format is a java-like language, and it is not the same as properties. You can either use nested values using curly brackets, or use dot-notation "a.b.c", but since it is not simple text properties, strings have to be quoted.
+
+E.g. : a.b.c="blah" is the same as:
+
+    a{ 
+        b{
+            c="blah"
+        }
+    }
+
+Also, make sure you put quotes around all string values, but it is not necessary for `true`/`false` or numbers.
 
     #java properties format
     some.property=value 
@@ -92,7 +104,7 @@ To convert to groovy format, make sure you put quotes around all string values, 
     //groovy format:
     some.property="value"
 
-To specify a new config file location:
+## How do I Specify a new config file location?
 
 For the launcher, place the file in the `$BASEDIR/server/config` dir, and specify `-Drundeck.config.name=rundeck-config.groovy` when you run the launcher.
 
