@@ -1,4 +1,10 @@
-All current feature requests are tracked [here](http://github.com/dtolabs/rundeck/issues) but this page contains strategic project efforts.
+**new**: Check out the [Rundeck Development Trello board](https://trello.com/board/rundeck-development/518942f94e39d7a36901490b), we are now actively tracking community requests for features, issues, and other work on this board.  Please *vote* and/or comment on any issue that interests you!
+
+If you have a new feature request or question, please email the [rundeck-discuss](http://groups.google.com/group/rundeck-discuss) Google group.
+
+If you have Rundeck bug to report, please file it in the [issue tracker](http://github.com/dtolabs/rundeck/issues).
+
+This page contains high-level strategic project efforts.
 
 ## High level goals
 
