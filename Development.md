@@ -29,7 +29,7 @@ Notes on performing release for version x.y
 5. merge to master
 6. tag release vx.y
 7. build from master and release x.y
-8. copy distribution files to <strike>github downloads</strike> s3
+8. copy distribution files to s3 (and bintray?)
 9. update rundeck-docs repo [[Rundeck-docs]]
 10. update rundeck.org site with github pages [[Rundeck-site]]
 11. update rundeck.org site with rpms for yum repo [[Rundeck-repo]]
