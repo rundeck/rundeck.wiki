@@ -119,3 +119,9 @@ The solution is to change the value of the `framework.centraldispatcher.classnam
     framework.centraldispatcher.classname = com.dtolabs.client.services.RundeckAPICentralDispatcher
 
 The old class implementation changed to use the API in 1.4, and was removed in 1.5.
+
+## How do I specify a new temp directory for Rundeck?
+
+If you installed with the RPM/debian package, modify the `/etc/rundeck/profile` and set the RUNDECK_TEMPDIR variable.
+
+If you are using the launcher, you will need to add `-Djava.io.tmpdir=/path/to/dir` to your Java system properties when you start the server.
