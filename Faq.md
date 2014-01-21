@@ -68,6 +68,24 @@ Yes, RunDeck server can be configured to use SSL. Consult the Security section i
 
 Yes, Rundeck can be configured to authenticate to an LDAP directory service. See [http://rundeck.org/docs/RunDeck-Guide.html#managing-logins](http://rundeck.org/docs/RunDeck-Guide.html#managing-logins).
 
+## I get an error logging in: `HTTP ERROR 403 ... Reason: !role`
+
+`HTTP ERROR 403 Problem accessing /rundeck/. Reason: !role`
+
+The cause is that there is a "required role" which any user you wish to allow access to Rundeck must belong to.  By default that role name is `user` (As of Rundeck 2.0 and earlier). The required role name must be manually changed if you want a different required role. (In future versions we plan to make this easier to configure, see [Issue #590](https://github.com/dtolabs/rundeck/issues/590).)
+
+To modify the required role name, edit the web.xml file:
+
+* RPM/debian install path: `/var/lib/rundeck/exp/webapp/WEB-INF/web.xml`
+* Jar/launcher:  After running once or executing `--installonly`, modify the path `$RDECK_BASE/server/exp/webapp/WEB-INF/web.xml`
+    * after modifying the file you must run the launcher jar with `--skipinstall` to avoid overwriting the file with the original value
+
+Modify the section shown below and replace `user` with your own required role name:
+
+    <security-role>
+        <role-name>user</role-name>
+    </security-role>
+
 # Technical
 
 ## Where are 3rd party resource model providers?
