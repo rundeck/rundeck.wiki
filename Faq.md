@@ -41,12 +41,13 @@ Ultimately, we want to create a tool that is simple to use for the end user of t
 
 ## How is it different from Jenkins?
 
-Rundeck is not a continuous integration server.
-At a high level, Rundeck shares some features with Jenkins since both are able to provide a self serve job interface to automate routine procedures. Rundeck and Jenkins are also able to execute shell scripts on remote nodes to facilitate deployment tasks. Rundeck's built-in support for pluggable remote command execution is a key differentiator.
+For more information see a recent article posted on Rundeck.org: [Jenkins is for development, Rundeck is for operations.](http://rundeck.org/news/2014/01/08/Jenkins-is-for-development-Rundeck-is-for-operations.html)
 
-It really comes down to use case. Rundeck is meant as job console for the operations group and is geared to work with that ecosystem of tools. 
+Rundeck is not a continuous integration server, and Jenkins is not an ops console. At a high level, Rundeck shares some features with Jenkins since both are able to provide a self serve job interface to automate routine procedures. Rundeck and Jenkins are also able to execute shell scripts on remote nodes to facilitate deployment tasks. 
 
-The [jenkins-rundeck plugin](https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin) really demonstrates how complimentary the two tools actually are in a continuous deployment tool chain. Jenkins handling the build end of the CI loop and triggering Rundeck to provide distributed orchestration across the deployment management tool chain.
+They are complementary tools, and it really comes down to use case. Rundeck is meant as job console for the operations group and is geared to work with that ecosystem of tools.
+
+The [jenkins rundeck-plugin](https://wiki.jenkins-ci.org/display/JENKINS/RunDeck+Plugin) provides a two-way bridge between Jenkins and Rundeck, and demonstrates how complimentary the two tools are in a continuous deployment tool chain. Jenkins can handle the build end of the CI loop and triggering Rundeck to provide distributed orchestration across the deployment management tool chain. Rundeck can also trigger Jenkins builds if desired, and pull build artifact information from Jenkins to use as input to Job executions.
 
 # Interoperability
 
