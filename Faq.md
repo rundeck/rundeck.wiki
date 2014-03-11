@@ -87,6 +87,11 @@ Modify the section shown below and replace `user` with your own required role na
         <role-name>user</role-name>
     </security-role>
 
+## Enable TTY allocation for sudo
+
+Your [sudoers](http://www.sudo.ws/sudoers.man.html) file might require a user to run sudo in a login shell (tty allocated). The built in (jsch-based) SSH plugin allocates a TTY if [secondary sudo password authentication](
+http://rundeck.org/docs/plugins-user-guide/ssh-plugins.html#secondary-sudo-password-authentication) is set.
+
 # Technical
 
 ## Where are 3rd party resource model providers?
