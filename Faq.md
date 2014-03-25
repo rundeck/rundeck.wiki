@@ -92,6 +92,11 @@ Modify the section shown below and replace `user` with your own required role na
 Your [sudoers](http://www.sudo.ws/sudoers.man.html) file might require a user to run sudo in a login shell (tty allocated). The built in (jsch-based) SSH plugin allocates a TTY if [secondary sudo password authentication](
 http://rundeck.org/docs/plugins-user-guide/ssh-plugins.html#secondary-sudo-password-authentication) is set.
 
+##  What uses /etc/rundeck/framework:framework.server.username/password?
+
+Only the CLI tools use these properties to login to rundeck to perform actions for the specified user.
+The configured user must be allowed to perform the CLI tool actions. Generally, this means it's a user in the 'admin' group with appropriate ACL policy.
+
 # Technical
 
 ## Where are 3rd party resource model providers?
