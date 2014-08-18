@@ -33,8 +33,6 @@ Here is a minimal rundeck-config.properties file:
     dataSource.dbCreate = update
     dataSource.url = jdbc:h2:file:/path/to/basedir/server/data/grailsdb
 
-    #note, make sure this is set to "true" if you are using Oracle or Mysql
-    rundeck.v14.rdbsupport=false
 
 Finally, here is the IDEA Grails "Run/Debug" configuration that I use to run/debug the full app with a development basedir of /Users/greg/rundeck144d:
 
