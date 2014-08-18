@@ -19,12 +19,17 @@ To break this down,
 * `-Djava.security.auth.login.config=web-app/WEB-INF/jaas.conf` - this defines the JAAS config file, pointing at a default version which is included in the source tree, and corresponds to the "rundecklogin" name I mentioned earlier.
 * `-Drundeck.config.location=$BASEDIR/server/config/rundeck-config.properties` - this rundeck config file should exist, it is the Grails config file.
 
-As well, you can change the port and app context with these JVM parameters: `-Dserver.port=4440 -Dgrails.app.context=/`
+As well, you can change the port with these JVM parameters: `-Dserver.port=4440`.  
+
+If you want the app context to be different than `/rundeck`, you will have to add this to your rundeck-config.properties for it to work:
+
+    grails.app.context=/
 
 Here is a minimal rundeck-config.properties file:
 
     #rss.enabled if set to true enables RSS feeds that are public (non-authenticated)
     grails.serverURL=http://myhostname:4440
+    grails.app.context=/
     dataSource.dbCreate = update
     dataSource.url = jdbc:h2:file:/path/to/basedir/server/data/grailsdb
 
