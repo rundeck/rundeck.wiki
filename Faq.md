@@ -101,6 +101,10 @@ The configured user must be allowed to perform the CLI tool actions. Generally, 
 
 > Note, the CLI tools will eventually be refactored to negate this need.
 
+## How can I debug LDAP authentication?
+
+You can enable debug for the JettyCachingLdapLoginModule, by setting this java system property: `-Dcom.dtolabs.rundeck.jetty.jaas.LEVEL=DEBUG` before starting the server.
+
 # Technical
 
 ## Where are 3rd party resource model providers?
