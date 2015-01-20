@@ -53,7 +53,7 @@ Building using an HTTP proxy
 
 Building Rundeck requires access to the internet, but it is possible to use an HTTP proxy instead of direct internet access.
 
-* Requires: UNIX or Linux system, bash, GNU make, wget, Java 6
+* Requires: UNIX or Linux system, bash, GNU make, wget, Java 7/8
 * no git required
 
 In a nutshell, set the `http_proxy` and `https_proxy` environment variables appropriately, then download a tarball from github (which sidesteps the need to use a proxy for git), then build.
@@ -78,16 +78,18 @@ In more detail:
 
     # After build completes, copy the launcher into a working directory and start it
     mkdir ~/rundeck
-    cp rundeckapp/target/rundeck-launcher-1.3.0.jar ~/rundeck
+    cp rundeckapp/target/rundeck-launcher-X.Y.0.jar ~/rundeck
     cd ~/rundeck
-    java -jar rundeck-launcher-1.3.0.jar
+    java -jar rundeck-launcher-X.Y.0.jar
 
 Component builds
 ----
 
 * core : use gradle directly: `./gradlew -p core clean build`
 * plugins: use gradle: `./gradlew -p plugins`. (Depends on *core*)
-* rundeckapp: use grails directly. Set your `GRAILS_HOME` env variable to a Grails 2.4.4 installation.  Then perform: `cd rundeckapp; grails prod war`.  (Depends on *core*,*plugins*)
+* rundeckapp: use gradle, or use grails directly. 
+    * gradle: `./gradlew -p rundeckapp build` (this internally downloads and uses grails)
+    * grails: Set your `GRAILS_HOME` env variable to a Grails 2.4.4 installation.  Then perform: `cd rundeckapp; grails prod war`.  (Depends on *core*,*plugins*)
 * rundeck-launcher: use gradle. `./gradlew -p rundeck-launcher clean build`  (Depends on *core*,*plugins*,*rundeckapp*)
 
 
@@ -96,8 +98,7 @@ Building Documentation
 
 Documentation requires [pandoc](http://johnmacfarlane.net/pandoc/) to build. This is only required for the `rpm/deb` targets. Set your PATH to include the location of pandoc. e.g. `export PATH=$PATH:$HOME/.cabal/bin`. Then use GNU Make:
 
-    cd docs; make clean
-
+    cd docs; make
 
 Testing
 ------
@@ -106,15 +107,19 @@ To perform tests on the components:
 
 * core: use gradle check: `./gradlew -p core check`
     * to test a single test class, use `./gradlew -Dtest.single=classname test`
-* rundeckapp: use grails test-app: `cd rundeckapp; grails test-app`
-    * to test a single unit or integration test such as "MyDomainTests", use: `grails test-app MyDomain :unit` or `grails test-app MyDomain :integration`.
+* rundeckapp: 
+    * with gradle: `./gradlew -p rundeckapp check`
+    * grails directly: `cd rundeckapp; grails test-app`
+        * to test a single unit or integration test such as "MyDomainTests", use: `grails test-app MyDomain :unit` or `grails test-app MyDomain :integration`.
 
 Maven can also be used for all of the component directories.
 
 API Testing
 ------
 
-The RunDeck CLI tools and HTTP API can be tested against a running RunDeck server instance.
+The Rundeck CLI tools and HTTP API can be tested against a running Rundeck server instance.
+
+Requirements: curl, [xmlstarlet](xmlstar.sourceforge.net/) and [jq](http://stedolan.github.io/jq/) (on mac os x, these can both be easily installed with [homebrew](http://brew.sh/))
 
     export RDECK_BASE=/path/to/rdeck/base
     sh test/test.sh [http://server:port] [username] [password]
