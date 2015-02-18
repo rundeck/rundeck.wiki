@@ -21,7 +21,7 @@ Create a rundeck-config file for Tomcat, for example in `$RDECK_BASE/rundeck-con
 
     grails.serverURL=http://myhostname:8080/rundeck
     dataSource.dbCreate = update
-    dataSource.url = jdbc:hsqldb:file:$RDECK_BASE/server/data/grailsdb;shutdown=true
+    dataSource.url = jdbc:h2:file:$RDECK_BASE/server/data/grailsdb
     
     #note, make sure this is set to "true" if you are using Oracle or Mysql
     rundeck.v14.rdbsupport=false
