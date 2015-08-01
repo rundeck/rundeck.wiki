@@ -10,7 +10,7 @@ Rundeck software is free and completely open source. It's licensed under the ter
 
 ## Where do I log bugs?
 
-Bugs are tracked on [Github Issues](https://github.com/dtolabs/rundeck/issues).
+Bugs are tracked on [Github Issues](https://github.com/rundeck/rundeck/issues).
 
 ## Where is the mailing list?
 
