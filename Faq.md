@@ -63,11 +63,17 @@ We have have recently begun testing on Windows.
 
 ## Can I use SSL?
 
-Yes, RunDeck server can be configured to use SSL. Consult the Security section in the manual. [http://rundeck.org/docs/RunDeck-Guide.html#configuring-rundeck-for-ssl](http://rundeck.org/docs/RunDeck-Guide.html#configuring-rundeck-for-ssl)
+Yes, RunDeck server can be configured to use SSL. Consult the Security section in the manual. [http://rundeck.org/docs/administration/configuring-ssl.html](http://rundeck.org/docs/administration/configuring-ssl.html)
+
+## Can I do SSL offloading?
+Yes, If you have load balancer or reverse proxy, you can let them handle SSL and just do http between them and RunDeck servers:
+* Set up RunDeck as http
+* in profile file, add option -Drundeck.jetty.connector.forwarded=true to RDECK_JVM
+* Set framework.rundeck.url and grails.serverURL to use https
 
 ## Can I integrate to LDAP/ActiveDirectory?
 
-Yes, Rundeck can be configured to authenticate to an LDAP directory service. See [http://rundeck.org/docs/RunDeck-Guide.html#managing-logins](http://rundeck.org/docs/RunDeck-Guide.html#managing-logins).
+Yes, Rundeck can be configured to authenticate to an LDAP directory service. See [http://rundeck.org/docs/administration/authenticating-users.html#active-directory](http://rundeck.org/docs/administration/authenticating-users.html#active-directory).
 
 ## I get an error logging in: `HTTP ERROR 403 ... Reason: !role`
 
