@@ -168,3 +168,12 @@ The old class implementation changed to use the API in 1.4, and was removed in 1
 If you installed with the RPM/debian package, modify the `/etc/rundeck/profile` and set the RUNDECK_TEMPDIR variable.
 
 If you are using the launcher, you will need to add `-Djava.io.tmpdir=/path/to/dir` to your Java system properties when you start the server.
+
+## Why do I get redirected to `localhost` / why do I have to log in twice?
+
+You need to set the `grails.serverURL` property in your `rundeck-config.properties` file to 
+specify a fully qualified domain name for your server.
+
+Rundeck uses that URL as the base URL for redirects, so you need to change it from localhost after
+installation. (Related issue [#1049](
+https://github.com/rundeck/rundeck/issues/1049))
