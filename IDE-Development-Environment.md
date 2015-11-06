@@ -1,23 +1,56 @@
 I use IntelliJ IDEA for development, it has pretty good integration with groovy/grails. You should also be able to use Eclipse or Spring's [Groovy/Grails Tool Suite](http://www.springsource.org/downloads/sts-ggts).
 
+## Setup IDEA
+
+1. Clone rundeck from github.
+2. In IDEA: Import an existing project, select the rundeck git basedir
+3. Choose "Import from external model", and select Gradle
+
+At this point, IDEA will load modules for all of the gradle subprojects, and index the sources.
+
+The "rundeckapp" subproject however is loaded as a Gradle module, so we need to remove it and recreate it as a Grails module.
+
+1. Go to Project settings
+2. select the "rundeckapp" module and remove it.
+3. In the module list choose Add - Import existing Module.
+4. Select the path to the `rundeckapp` subdir in the rundeck repo. Click Next.
+5. Make sure the path is selected and "Grails" shows up on the right side, click Next.
+6. Make sure "grails-2.4.4" is selected as your grails library.  If you do not have it in the menu you will have to create a new grails library and select the installation dir for it.  You can install it easily using [sdkman](http://sdkman.io/).
+7. Unselect the web.xml and applicationContext.xml spring configurations if prompted
+7. Click Finish
+8. Choose "OK" to save the project settings.
+
+You should see the `rundeckapp` directory in the project view now.  Right click it, under "Grails" choose "Synchronize Grails Settings".  This will set up the modules for grails plugins and library dependencies.
+
+
+
+
+## Setup testbed
+
 To run in a Debug/development mode, there are a few things you will want to do:
 
-1. Get the commandline build working smoothly.  this can be via Gradle or Maven. See [[Building and Testing]].
-2. After a build, copy the file `rundeck-launcher/rundeck-jetty-server/build/libs/rundeck-jetty-server-1.4.4-dev.jar` into the `rundeckapp/lib` directory.  
+1. Get the commandline build working smoothly via Gradle. See [[Building and Testing]].
+2. Use the built launcher to initialize a Rundeck basedir. Copy the launcher to your test dir, and run `java -jar rundeck-launcher-x.y.z.jar`.  Control-c to stop the server.
+3. Modify the file `server/config/jaas-loginmodule.conf`, and duplicate the `RDpropertyfilelogin` and rename it to `rundecklogin` (this step might become unnecessary later).
+4. Modify the file `server/config/rundeck-config.properties`, to declare the URL context:
 
-     This provides the JAAS properties-file based login module you can use in development mode.  
-     Running via the grails `run-app` command will automatically use Jetty and be configured to use a default JAAS login configuration named "rundecklogin".
+        grails.app.context=/
 
-3. Use these JVM parameters when running `grails run-app`: 
+Now setup an IDEA Run Configuration.
 
-        -XX:MaxPermSize=256m -Xmx512m -Xms256m -server -Djava.security.auth.login.config=web-app/WEB-INF/jaas.conf -Drundeck.config.location=$BASEDIR/server/config/rundeck-config.properties -Drdeck.base=$BASEDIR
+1. Choose Run > Edit Configurations
+2. Add a new Grails configuration, rename it to "run-app"
+3. Select the `rundeckapp` module
+5. Use these JVM parameters when running `grails run-app` be sure to replace the appropriate value for `$BASEDIR` since IDEA will not substitute environment variables into the JVM parameters: 
+
+        -XX:MaxPermSize=256m -Xmx1024m -Xms256m -server -Drdeck.base=$BASEDIR -Djava.security.auth.login.config=$BASEDIR/server/config/jaas-loginmodule.conf -Drundeck.config.location=$BASEDIR/server/config/rundeck-config.properties -Dserver.port=4440
 
 To break this down, 
 
-* `$BASEDIR` - This is the location of a development rundeck basedir, which can be empty to start with.
+* `$BASEDIR` - Replace this with the location of your rundeck basedir for development
 * `-Drdeck.base=$BASEDIR` - This tells the app what the basedir is.
-* `-Djava.security.auth.login.config=web-app/WEB-INF/jaas.conf` - this defines the JAAS config file, pointing at a default version which is included in the source tree, and corresponds to the "rundecklogin" name I mentioned earlier.
-* `-Drundeck.config.location=$BASEDIR/server/config/rundeck-config.properties` - this rundeck config file should exist, it is the Grails config file.
+* `-Djava.security.auth.login.config=$BASEDIR/server/config/jaas-loginmodule.conf` - this specifies the JAAS config file for the dev dir
+* `-Drundeck.config.location=$BASEDIR/server/config/rundeck-config.properties` - this specifies the rundeck config file to use.
 
 As well, you can change the port with these JVM parameters: `-Dserver.port=4440`.  
 
@@ -34,12 +67,12 @@ Here is a minimal rundeck-config.properties file:
     dataSource.url = jdbc:h2:file:/path/to/basedir/server/data/grailsdb
 
 
-Finally, here is the IDEA Grails "Run/Debug" configuration that I use to run/debug the full app with a development basedir of /Users/greg/rundeck144d:
+Finally, here is the IDEA Grails "Run/Debug" configuration that I use to run/debug the full app with a development basedir of /Users/greg/rundeck:
 
 * Command line: 
 
-    `-Dserver.port=4440 -Dgrails.app.context=/ run-app`
+    `run-app`
 
 * VM Options: 
 
-    `-XX:MaxPermSize=256m -Xmx512m -Xms256m -server -Djava.security.auth.login.config=web-app/WEB-INF/jaas.conf -Drundeck.config.location=/Users/greg/rundeck144d/server/config/rundeck-config.properties -Drdeck.base=/Users/greg/rundeck144d`
+    `-XX:MaxPermSize=256m -Xmx1024m -Xms256m -server -Drdeck.base=/Users/greg/rundeck -Djava.security.auth.login.config=/Users/greg/rundeck/server/config/jaas-loginmodule.conf -Drundeck.config.location=/Users/greg/rundeck/server/config/rundeck-config.properties -Dserver.port=4440`
