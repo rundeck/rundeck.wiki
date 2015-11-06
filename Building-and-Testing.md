@@ -1,7 +1,5 @@
 There are several top-level targets for a full RunDeck build, but there are also ways to only build the lower-level components during development or testing.
 
-**Note:** Maven build is not in a working state, so gradle must be used.
-
 Requirements:
 
 * Java 7/8.  Make sure `JAVA_HOME` is set.
@@ -41,13 +39,6 @@ To build the .deb  (depends on full gradle build)
 
     cd packaging && make deb
 
----
-**Note: Maven build is not working at this time**
-
-To use Maven2, make sure you set the MAVEN_OPTS environment variable to allocate enough RAM:
-
-    MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=192m" mvn clean package
-
 Building using an HTTP proxy
 ----
 
@@ -72,13 +63,13 @@ In more detail:
 
     # Run the build
     # On Debian or Ubuntu:
-    JAVA_HOME=/usr/lib/jvm/java-7-openjdk http_proxy=http://172.16.123.1:80 make
+    JAVA_HOME=/usr/lib/jvm/java-7-openjdk http_proxy=http://172.16.123.1:80 ./gradlew clean build
     # OR: On CentOS:
-    JAVA_HOME=/usr/lib/jvm/java-1.7.0 http_proxy=http://172.16.123.1:80 make
+    JAVA_HOME=/usr/lib/jvm/java-1.7.0 http_proxy=http://172.16.123.1:80 ./gradlew clean build
 
     # After build completes, copy the launcher into a working directory and start it
     mkdir ~/rundeck
-    cp rundeckapp/target/rundeck-launcher-X.Y.0.jar ~/rundeck
+    cp rundeck-launcher/launcher/build/libs/rundeck-launcher-X.Y.0.jar ~/rundeck
     cd ~/rundeck
     java -jar rundeck-launcher-X.Y.0.jar
 
@@ -112,7 +103,14 @@ To perform tests on the components:
     * grails directly: `cd rundeckapp; grails test-app`
         * to test a single unit or integration test such as "MyDomainTests", use: `grails test-app MyDomain :unit` or `grails test-app MyDomain :integration`.
 
-Maven can also be used for all of the component directories.
+Verify Artifacts
+------
+
+Verify that the built artifacts contain all of the expected components by using the `testbuild.groovy` script:
+
+    groovy testbuild.groovy -gradle -debug
+
+The `-debug` is optional, and will print all verification info. Otherwise only failures will be printed.  The exit code will indicate success `0` or failure (non-zero).
 
 API Testing
 ------
@@ -121,9 +119,24 @@ The Rundeck CLI tools and HTTP API can be tested against a running Rundeck serve
 
 Requirements: curl, [xmlstarlet](xmlstar.sourceforge.net/) and [jq](http://stedolan.github.io/jq/) (on mac os x, these can both be easily installed with [homebrew](http://brew.sh/))
 
+If you have previously performed the full build of the launcher, a script named `run-api-tests.sh` 
+can be used to run the launcher in a test mode, and execute all of the api test scripts:
+
+    ./gradlew clean build && bash run-api-tests.sh
+
+To run the API test scripts manually against an already-running Rundeck installation:
+
     export RDECK_BASE=/path/to/rdeck/base
-    sh test/test.sh [http://server:port] [username] [password]
+    export PATH=$PATH:$RDECK_BASE/tools/bin # if using launcher
+    bash test/test.sh [http://server:port] [username] [password]
 
 This test assumes the server is running at `http://localhost:4440` if not specified, and the default `admin:admin` username and password if they are not specified.  It will create a `test` project and perform tests of the API endpoints.
 
 If you wish to add a new API endpoint test, see the examples under `test/api/test-*.sh`.
+
+## Specifying a single API Test
+
+As done in the `run-api-tests.sh` script, export an environment variable `TEST_NAME` with the name of
+a single api test file to run:
+
+    TEST_NAME=test-job-run.sh bash test/test.sh http://myhost:4440 admin admin
