@@ -177,3 +177,13 @@ specify a fully qualified domain name for your server.
 Rundeck uses that URL as the base URL for redirects, so you need to change it from localhost after
 installation. (Related issue [#1049](
 https://github.com/rundeck/rundeck/issues/1049))
+
+## How do I change the default session timeout duration?
+
+1. edit `/var/lib/rundeck/exp/webapp/WEB-INF/web.xml` (change path depending on you Rundeck install)
+2. find `<session-config>`
+3. raise the timeout:
+
+        <session-config>
+                <session-timeout>43200</session-timeout>
+        </session-config>
