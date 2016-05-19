@@ -10,10 +10,9 @@ Information on git branches and release process is below:
 Branches
 --------
 
-* [development] - cutting edge development, please branch from here if you wish to submit patches
+* [master] - cutting edge development, please branch from here if you wish to submit patches
 * [release-x.y] - x.y release path - open until final bugs are completed and x.y is released. it will be merged to master at that point (releases)
 * [maint-x.y] - x.y maintenance path
-* [master] - latest release branch
 
 Other branches are transient at this time.
 
@@ -28,7 +27,7 @@ Notes on performing release for version x.y
 4. update RELEASE.md file with release notes, thank contributors
 5. merge to master
 6. tag release vx.y
-7. build from master and release x.y
+7. build from tag vx.y and release x.y
 8. copy distribution files to s3 (and bintray?)
 9. update rundeck-docs repo [[Rundeck-docs]]
 10. update rundeck.org site with github pages [[Rundeck-site]]
