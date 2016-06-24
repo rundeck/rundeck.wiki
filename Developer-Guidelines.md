@@ -17,3 +17,23 @@ The more of these guidelines you can follow, the easier (and faster) it is for u
 Once your branch is cleaned up, please submit the Pull request against the `master` branch.
 
 Thanks for your help!
+
+A typical workflow:
+
+~~~ {.sh}
+# get up to date with origin/master and create a branch
+git checkout master
+git pull
+git checkout -b newbranch
+# now make your commits.  
+$EDITOR somefile
+git commit -m "my change"
+# If you are now out of date with master, update your master:
+git checkout master && git pull
+# now go back to your branch and rebase on top of master
+git checkout - # "-" will checkout previous branch
+git rebase master
+# resolve any conflicts, and possibly do `git rebase --continue` to finish rebasing
+# now push your branch to your fork, and submit a pull request
+git push myfork newbranch
+~~~
