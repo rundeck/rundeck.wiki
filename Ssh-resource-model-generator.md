@@ -71,28 +71,28 @@ EOF
 while getopts "hvu:i:f:s:" OPTION
 do
     case $OPTION in
-	h)
-	    usage
-	    exit 1
-	    ;;
-	v)
-	    VERBOSE=1
-	    ;;
-	u)
-	    SSH_USER=$OPTARG
-	    ;;
-	i)
-	    SSHID_FILE=$OPTARG
-	    ;;
-	f)
-	    HOST_FILE=$OPTARG
-	    ;;
-	s)
-	    NODE_SCRIPT=$OPTARG
-	    ;;
-	*)
-	    usage
-	    exit 1
+    h)
+        usage
+        exit 1
+        ;;
+    v)
+        VERBOSE=1
+        ;;
+    u)
+        SSH_USER=$OPTARG
+        ;;
+    i)
+        SSHID_FILE="-i ${OPTARG}"
+        ;;
+    f)
+        HOST_FILE=$OPTARG
+        ;;
+    s)
+        NODE_SCRIPT=$OPTARG
+        ;;
+    *)
+        usage
+        exit 1
     esac
 done
 
@@ -104,7 +104,7 @@ verbose() { [ "$VERBOSE" == "1" ] && { echo "VERBOSE : $*" 1>&2 ; } }
 [ -s "$SSHID_FILE" -a ! -r "$SSHID_FILE" ] && {
     die "file not readable: $SSHID_FILE"
 } || {
-    SSH_ARGS="$SSH_ARGS -i $SSHID_FILE"
+    SSH_ARGS="$SSH_ARGS $SSHID_FILE"
 }
 
 mkdir -p ${WORKSPACE} || { die "Failed creating data directory: $WORKSPACE" ; }
@@ -121,15 +121,17 @@ outputfile=\$1
 # metadata about the Node
 hostname=\$(hostname)
 osArch=\$(uname -p)
-osName=\$(uname -s)
-osVers=\$(uname -r)
+osVers=\$(lsb_release -d | cut -d: -f2 | sed s/'^\t'//)
+osName=\$(lsb_release -c | cut -d: -f2 | sed s/'^\t'//)
+osFamily=\$(uname | tr "[:upper:]" "[:lower:]")
+osKernel=\$(uname -r)
 username=\$(whoami)
 dstamp=\$(date "+%Y-%m-%d %H:%M:%S")
+tags=\$(lsb_release -i | cut -d: -f2 | sed s/'^\t'//)
 # print out the xml element
-echo "  <node name='\${hostname}' description='Last updated \${dstamp}' \
- osArch='\${osArch}' osName='\${osName}' osVers='\${osVers}' \
- username='\${username}' \
- tags='' />" > \$outputfile
+# <node name="<server name>" description="Rundeck server node" tags="" hostname="<server name>" osArch="amd64" osFamily="unix" osName="Linux" osVersion="3.2.0-24-virtual" username="root"/>
+echo "  <node name='\${hostname}' description='Last updated \${dstamp}' tags='\${tags}' hostname='\${hostname}' osArch='\${osArch}' \
+osFamily='\${osFamily}' osName='\${osName}' osVersion='\${osVers}' Kernel='\${osKernel}' username='\${username}'/>" > \$outputfile
 EOF
 fi
 
@@ -147,13 +149,13 @@ do
     host=${hostinfo[0]}
     verbose "collecting node info from host: ${host} ..."
     scp $SSH_ARGS $NODE_SCRIPT ${SSH_USER}@${host}:/tmp/$(basename $NODE_SCRIPT) || {
-	die "Failed copying collection script on host: ${host}"
+    	die "Failed copying collection script on host: ${host}"
     }
     ssh $SSH_ARGS -n ${SSH_USER}@${host} sh /tmp/$(basename $NODE_SCRIPT) /tmp/node.xml.$$ || {
-     	die "Failed executing collection script on host: ${host}"
+        die "Failed executing collection script on host: ${host}"
     }
     scp $SSH_ARGS ${SSH_USER}@${host}:/tmp/node.xml.$$ ${WORKSPACE}/${host}.xml || {
-    	die "Failed copying resources data from host: ${host}"
+        die "Failed copying resources data from host: ${host}"
     }
     numProcessed=$(expr "$numProcessed" + 1)
 done 
