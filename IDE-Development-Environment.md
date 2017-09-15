@@ -1,5 +1,7 @@
 I use IntelliJ IDEA for development, it has pretty good integration with groovy/grails. You should also be able to use Eclipse or Spring's [Groovy/Grails Tool Suite](http://www.springsource.org/downloads/sts-ggts).
 
+*Current grails version used by master: 2.5.6*
+
 ## Setup IDEA
 
 1. Clone rundeck from github.
@@ -15,14 +17,12 @@ The "rundeckapp" subproject however is loaded as a Gradle module, so we need to 
 3. In the module list choose Add - Import existing Module.
 4. Select the path to the `rundeckapp` subdir in the rundeck repo. Click Next.
 5. Make sure the path is selected and "Grails" shows up on the right side, click Next.
-6. Make sure "grails-2.4.4" is selected as your grails library.  If you do not have it in the menu you will have to create a new grails library and select the installation dir for it.  You can install it easily using [sdkman](http://sdkman.io/).
+6. Make sure "grails-X.Y.Z" is selected as your grails library (use version matching above).  If you do not have it in the menu you will have to create a new grails library and select the installation dir for it.  You can install it easily using [sdkman](http://sdkman.io/).
 7. Unselect the web.xml and applicationContext.xml spring configurations if prompted
 7. Click Finish
 8. Choose "OK" to save the project settings.
 
 You should see the `rundeckapp` directory in the project view now.  Right click it, under "Grails" choose "Synchronize Grails Settings".  This will set up the modules for grails plugins and library dependencies.
-
-
 
 
 ## Setup testbed
