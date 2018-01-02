@@ -16,6 +16,7 @@ The "rundeckapp" subproject however is loaded as a Gradle module, so we need to 
 2. select the "rundeckapp" module and remove it.
 3. In the module list choose Add - Import existing Module.
 4. Select the path to the `rundeckapp` subdir in the rundeck repo. Click Next.
+5. Select "Create module from existing sources"
 5. Make sure the path is selected and "Grails" shows up on the right side, click Next.
 6. Make sure "grails-X.Y.Z" is selected as your grails library (use version matching above).  If you do not have it in the menu you will have to create a new grails library and select the installation dir for it.  You can install it easily using [sdkman](http://sdkman.io/).
 7. Unselect the web.xml and applicationContext.xml spring configurations if prompted
