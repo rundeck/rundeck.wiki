@@ -83,3 +83,16 @@ Finally, here is the IDEA Grails "Run/Debug" configuration that I use to run/deb
 * VM Options: 
 
     `-XX:MaxPermSize=256m -Xmx1024m -Xms256m -server -Drdeck.base=/Users/greg/rundeck -Djava.security.auth.login.config=/Users/greg/rundeck/server/config/jaas-loginmodule.conf -Drundeck.config.location=/Users/greg/rundeck/server/config/rundeck-config.properties -Dserver.port=4440`
+
+## Troubleshooting
+
+### Resolve error obtaining dependencies
+
+If you get a message like `Resolve error obtaining dependencies: The following artifacts could not be resolved: org.rundeck:rundeck-core:jar:2.10.3-SNAPSHOT, org.rundeck:rundeck-storage-filesys:jar:2.10.3-SNAPSHOT: Could not find artifact org.rundeck:rundeck-core:jar:2.10.3-SNAPSHOT in repo1_maven_org_maven2_ (http://repo1.maven.org/maven2/) (Use --stacktrace to see the full trace)`
+
+The problem is that the rundeck grails app (rundeckapp) depends on rundeck-core and other java libraries.  Since the SNAPSHOT version is not available via a maven repo, it is failing.
+
+You will need to install those to your local maven repo.  Perform the following within your rundeck source dir:
+
+* `./gradlew -p core install`
+* `./gradlew -p rundeck-storage install`
