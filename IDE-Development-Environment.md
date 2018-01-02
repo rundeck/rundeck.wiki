@@ -35,7 +35,9 @@ You should see the `rundeckapp` directory in the project view now.  Right click 
 To run in a Debug/development mode, there are a few things you will want to do:
 
 1. Get the commandline build working smoothly via Gradle. See [[Building and Testing]].
-2. Use the built launcher to initialize a Rundeck basedir. Copy the launcher to your test dir, and run `java -jar rundeck-launcher-x.y.z.jar`.  Control-c to stop the server.
+2. Create a directory to be your testbed for the rundeck server, e.g. `$HOME/rundeck-dev`.
+2. Use the built launcher to initialize a Rundeck basedir. Copy the launcher to your testbed dir. The launcher will be located under `rundeck-launcher/launcher/build/libs` within your source directory. 
+3. CD to your rundeck-dev dir, and run `java -jar rundeck-launcher-x.y.z.jar`.  Control-c to stop the server.
 3. Modify the file `server/config/jaas-loginmodule.conf`, and duplicate the `RDpropertyfilelogin` and rename it to `rundecklogin` (this step might become unnecessary later).
 4. Modify the file `server/config/rundeck-config.properties`, to declare the URL context:
 
