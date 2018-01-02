@@ -2,6 +2,10 @@ I use IntelliJ IDEA for development, it has pretty good integration with groovy/
 
 *Current grails version used by master: 2.5.6*
 
+## Install grails
+
+* You can install it easily using [sdkman](http://sdkman.io/).
+
 ## Setup IDEA
 
 1. Clone rundeck from github.
