@@ -9,7 +9,6 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 * [[Developer Guidelines]]
 * [[Building and Testing]]
 * [[IDE Development Environment]]
-* [[Noah integration]] with rundeck
 
 ## Windows Integration
 
