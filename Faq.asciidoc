@@ -1,9 +1,11 @@
-= General
+= FAQ
 :toc:
-:toc-placement: preamble
+
+
+== General
 
 [[what-is-rundeck]]
-== What is RunDeck?
+=== What is RunDeck?
 
 RunDeck is cross-platform open source software that helps you automate ad-hoc
 and routine procedures in data center or cloud environments. RunDeck allows you
@@ -13,7 +15,7 @@ scripting efforts including: access control, workflow building, scheduling,
 logging, and integration with external sources for node and option data.
 
 [[licensing-and-pricing]]
-== Licensing and Pricing
+=== Licensing and Pricing
 
 Rundeck software is free and completely open source. It's licensed under the
 terms of the http://www.apache.org/licenses/LICENSE-2.0.html[Apache 2.0]. There
@@ -23,30 +25,30 @@ If you find value in it and would like to actively participate in the project,
 introduce yourself on the mailing list or the IRC channel.
 
 [[where-do-i-log-bugs]]
-== Where do I log bugs?
+=== Where do I log bugs?
 
 Bugs are tracked on https://github.com/rundeck/rundeck/issues[Github Issues].
 
 [[where-is-the-mailing-list]]
-== Where is the mailing list?
+=== Where is the mailing list?
 
 Post messages to google groups: http://groups.google.com/group/rundeck-discuss
 
 [[where-is-the-irc-channel]]
-== Where is the IRC channel?
+=== Where is the IRC channel?
 
 At irc.freenode.net #rundeck
 
 You can see the irc logs here: http://irclog.rundeck.org
 
 [[where-do-i-download-development-builds]]
-== Where do I download development builds?
+=== Where do I download development builds?
 
 Download a development build from our jenkins-ci instance here:
 [[http://build.rundeck.org]]
 
 [[how-is-it-different-than-puppet-mcollective-or-chef-knife]]
-== How is it different than Puppet mcollective or Chef knife?
+=== How is it different than Puppet mcollective or Chef knife?
 
 There is some overlap between rundeck and
 http://www.puppetlabs.com/mcollective/introduction/[Puppet's mcollective] and
@@ -73,7 +75,7 @@ Ultimately, we want to create a tool that is simple to use for the end user of
 the automated process yet be flexible enough to complement existing tool chains.
 
 [[how-is-it-different-from-jenkins]]
-== How is it different from Jenkins?
+=== How is it different from Jenkins?
 
 For more information see a recent article posted on Rundeck.org:
 http://rundeck.org/news/2014/01/08/Jenkins-is-for-development-Rundeck-is-for-operations.html[Jenkins
@@ -98,31 +100,31 @@ Rundeck can also trigger Jenkins builds if desired, and pull build artifact
 information from Jenkins to use as input to Job executions.
 
 [[interoperability]]
-= Interoperability
+== Interoperability
 
 [[is-rundeck-cross-platform]]
-== Is RunDeck cross-platform?
+=== Is RunDeck cross-platform?
 
 We're designing RunDeck to work on unix flavors and windows. This assumes the
 commands you execute can run on the targeted host.
 
 [[what-operating-systems-does-rundeck-run-on]]
-== What operating systems does RunDeck run on?
+=== What operating systems does RunDeck run on?
 
 Currently, we test on Linux (Redhat, Centos, Ubuntu), Solaris x86, MacOSX. It
 should work on BSD. We have have recently begun testing on Windows.
 
 [[security]]
-= Security
+== Security
 
 [[can-i-use-ssl]]
-== Can I use SSL?
+=== Can I use SSL?
 
 Yes, RunDeck server can be configured to use SSL. Consult the Security section
 in the manual. http://rundeck.org/docs/administration/configuring-ssl.html
 
 [[can-i-do-ssl-offloading]]
-== Can I do SSL offloading?
+=== Can I do SSL offloading?
 
 Yes, If you have load balancer or reverse proxy, you can let them handle SSL and
 just do http between them and RunDeck servers: * Set up RunDeck as http * in
@@ -130,13 +132,13 @@ profile file, add option -Drundeck.jetty.connector.forwarded=true to RDECK_JVM *
 Set framework.rundeck.url and grails.serverURL to use https
 
 [[can-i-integrate-to-ldapactivedirectory]]
-== Can I integrate to LDAP/ActiveDirectory?
+=== Can I integrate to LDAP/ActiveDirectory?
 
 Yes, Rundeck can be configured to authenticate to an LDAP directory service. See
 http://rundeck.org/docs/administration/authenticating-users.html#active-directory.
 
 [[i-get-an-error-logging-in-http-error-403-...-reason-role]]
-== I get an error logging in: `HTTP ERROR 403 ... Reason: !role`
+=== I get an error logging in: `HTTP ERROR 403 ... Reason: !role`
 
 `HTTP ERROR 403 Problem accessing /rundeck/. Reason: !role`
 
@@ -164,7 +166,7 @@ name:
 -------------------------------
 
 [[enable-tty-allocation-for-sudo]]
-== Enable TTY allocation for sudo
+=== Enable TTY allocation for sudo
 
 Your http://www.sudo.ws/sudoers.man.html[sudoers] file might require a user to
 run sudo in a login shell (tty allocated). The built in (jsch-based) SSH plugin
@@ -173,7 +175,7 @@ http://rundeck.org/docs/plugins-user-guide/ssh-plugins.html#secondary-sudo-passw
 sudo password authentication] is set.
 
 [[what-uses-framework.server.usernamepassword]]
-== What uses framework.server.username/password?
+=== What uses framework.server.username/password?
 
 These properties are configured in
 http://rundeck.org/docs/administration/configuration-file-reference.html#framework.properties[framework.properties]
@@ -189,29 +191,29 @@ Note, the CLI tools will eventually be refactored to negate this need.
 ______________________________________________________________________
 
 [[how-can-i-debug-ldap-authentication]]
-== How can I debug LDAP authentication?
+=== How can I debug LDAP authentication?
 
 You can enable debug for the JettyCachingLdapLoginModule, by setting this java
 system property: `-Dcom.dtolabs.rundeck.jetty.jaas.LEVEL=DEBUG` before starting
 the server.
 
 [[technical]]
-= Technical
+== Technical
 
 [[where-are-3rd-party-resource-model-providers]]
-== Where are 3rd party resource model providers?
+=== Where are 3rd party resource model providers?
 
 The list is kept here:
 https://github.com/dtolabs/rundeck/wiki/Resource-model-providers
 
 [[how-do-i-configure-multiple-authentication-mechanisms]]
-== How do I configure multiple authentication mechanisms?
+=== How do I configure multiple authentication mechanisms?
 
 You can use multiple JAAS loginmodule configurations within a single named JAAS
 configuration. See https://github.com/rundeck/rundeck/wiki/Multiple-authentication-modules[Multiple Authentication Modules]
 
 [[how-do-i-configure-a-smtp-server-for-email-notifications]]
-== How do I configure a SMTP server for email notifications?
+=== How do I configure a SMTP server for email notifications?
 
 You can add configuration to the Rundeck-config.properties file, using the
 config settings shown under the http://grails.org/plugin/mail[Grails Mail
@@ -223,7 +225,7 @@ either have to flatten the config hierarchy shown in that document .e.g
 format, and specify the right config file location at Rundeck startup.
 
 [[how-do-i-convert-my-rundeck-config-file-to-groovy]]
-== How do I convert my Rundeck config file to groovy?
+=== How do I convert my Rundeck config file to groovy?
 
 The groovy format is a java-like language, and it is not the same as properties.
 You can either use nested values using curly brackets, or use dot-notation
@@ -251,7 +253,7 @@ some.property="value"
 -----------------------
 
 [[how-do-i-specify-a-new-config-file-location]]
-== How do I Specify a new config file location?
+=== How do I Specify a new config file location?
 
 For the launcher, place the file in the `$BASEDIR/server/config` dir, and
 specify `-Drundeck.config.name=rundeck-config.groovy` when you run the launcher.
@@ -262,7 +264,7 @@ For the rpm/deb, specify a
 that in the `$CATALINA_OPTS` if you are deploying the war to Tomcat for example.
 
 [[i-see-an-ioexception-with-a-stacktrace-coming-from-java.io.file.createtempfile]]
-== I see an IOException with a stacktrace coming from
+=== I see an IOException with a stacktrace coming from
 `java.io.File.createTempFile`
 
 This probably means that your Java Temporary Directory location is unset, or
@@ -273,7 +275,7 @@ You need to link:#how-do-i-specify-a-new-temp-directory-for-rundeck[Modify your
 Temp Directory setting]
 
 [[how-do-i-specify-a-new-temp-directory-for-rundeck]]
-== How do I specify a new temp directory for Rundeck?
+=== How do I specify a new temp directory for Rundeck?
 
 The default for RPM/DEB is `/tmp/rundeck`, if it doesn't exist or does not have
 permissions, you may encounter errors.
@@ -289,7 +291,7 @@ file, and if you installed with the DEB package, modify the
 export RUNDECK_TEMPDIR=/tmp/rundeck
 
 [[why-do-i-get-redirected-to-localhost-why-do-i-have-to-log-in-twice]]
-== Why do I get redirected to `localhost` / why do I have to log in twice?
+=== Why do I get redirected to `localhost` / why do I have to log in twice?
 
 You need to set the `grails.serverURL` property in your
 `rundeck-config.properties` file to specify a fully qualified domain name for
@@ -300,7 +302,7 @@ from localhost after installation. (Related issue
 https://github.com/rundeck/rundeck/issues/1049[#1049])
 
 [[how-do-i-change-the-default-session-timeout-duration]]
-== How do I change the default session timeout duration?
+=== How do I change the default session timeout duration?
 
 1.  edit `/var/lib/rundeck/exp/webapp/WEB-INF/web.xml` (change path depending on
 you Rundeck install)
