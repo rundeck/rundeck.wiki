@@ -1,9 +1,6 @@
-:toc: macro
-:toc-title:
-:toclevels: 9
-
-[[general]]
 = General
+:toc:
+:toc-placement: preamble
 
 [[what-is-rundeck]]
 == What is RunDeck?
