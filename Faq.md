@@ -163,11 +163,22 @@ The solution is to change the value of the `framework.centraldispatcher.classnam
 
 The old class implementation changed to use the API in 1.4, and was removed in 1.5.
 
+## I see an IOException with a stacktrace coming from `java.io.File.createTempFile`
+
+This probably means that your Java Temporary Directory location is unset, or pointing at directory
+that doesn't exist, or does not have appropriate permission for Rundeck to modify.
+
+You need to [Modify your Temp Directory setting](#how-do-i-specify-a-new-temp-directory-for-rundeck)
+
 ## How do I specify a new temp directory for Rundeck?
 
-If you installed with the RPM/debian package, modify the `/etc/rundeck/profile` and set the RUNDECK_TEMPDIR variable.
+The default for RPM/DEB is `/tmp/rundeck`, if it doesn't exist or does not have permissions, you may encounter errors.
 
 If you are using the launcher, you will need to add `-Djava.io.tmpdir=/path/to/dir` to your Java system properties when you start the server.
+
+If you installed with the RPM package, modify the `/etc/sysconfig/rundeckd` file, and if you installed with the DEB package, modify the `/etc/default/rundeckd` file and add:
+
+   export RUNDECK_TEMPDIR=/tmp/rundeck
 
 ## Why do I get redirected to `localhost` / why do I have to log in twice?
 
