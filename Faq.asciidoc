@@ -264,8 +264,7 @@ For the rpm/deb, specify a
 that in the `$CATALINA_OPTS` if you are deploying the war to Tomcat for example.
 
 [[i-see-an-ioexception-with-a-stacktrace-coming-from-java.io.file.createtempfile]]
-=== I see an IOException with a stacktrace coming from
-`java.io.File.createTempFile`
+=== I see an IOException with a stacktrace coming from `java.io.File.createTempFile`
 
 This probably means that your Java Temporary Directory location is unset, or
 pointing at directory that doesn't exist, or does not have appropriate
