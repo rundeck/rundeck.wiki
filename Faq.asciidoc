@@ -290,6 +290,7 @@ file, and if you installed with the DEB package, modify the
 export RUNDECK_TEMPDIR=/tmp/rundeck
 
 [[why-do-i-get-redirected-to-localhost-why-do-i-have-to-log-in-twice]]
+
 === Why do I get redirected to `localhost` / why do I have to log in twice?
 
 You need to set the `grails.serverURL` property in your
@@ -313,3 +314,48 @@ you Rundeck install)
         <session-timeout>43200</session-timeout>
 </session-config>
 ------------------------------------------------
+
+=== Why is my PATH or other shell initialization not working?
+
+If you are executing commands to remote nodes that use bash as the login shell, you might not be getting the shell environment you see when logging in interactively. This is because remote commands create a non-interactive shell session.
+
+To illustrate add the following line to your .bash_profile and .bashrc files for a remote user to test. 
+
+------------------------------------------------
+echo "Reading $BASH_SOURCE"
+------------------------------------------------
+
+Next, login as a remote user:
+
+------------------------------------------------
+user@rd ~ $ ssh test@centos7
+Last login: Fri Jan 12 16:24:26 2018 from linuxmint
+Reading .bash_profile
+------------------------------------------------
+
+Notice the .bash_profile is read. Now log out.
+
+------------------------------------------------
+[test@centos7 ~]$ exit
+logout
+Connection to centos7 closed.
+------------------------------------------------
+
+This time execute a remote command rather than logging in:
+
+------------------------------------------------
+user@rd ~ $ ssh -i /home testcentos7 umask
+Reading .bashrc
+0002
+------------------------------------------------
+
+This time .bashrc file is read.
+
+So to summarize:
+
+* For interactive ssh, it will read .bash_profile
+* For non-interactive ssh, will read .bashrc
+
+Rundeck remote command steps result in a non-interactive shell.
+
+You can check this useful link also, Invocation section: https://linux.die.net/man/1/bash
