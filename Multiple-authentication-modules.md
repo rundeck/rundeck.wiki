@@ -29,7 +29,7 @@ Here is an example combining an LDAP module flagged as `sufficient`, and a flat 
         cacheDurationMillis="300000"
         reportStatistics="true";
 
-      org.mortbay.jetty.plus.jaas.spi.PropertyFileLoginModule required
+      org.eclipse.jetty.jaas.spi.PropertyFileLoginModule required
         debug="true"
         file="/etc/rundeck/realm.properties";
     };
