@@ -116,9 +116,11 @@ in the manual. http://rundeck.org/docs/administration/configuring-ssl.html
 === Can I do SSL offloading?
 
 Yes, If you have load balancer or reverse proxy, you can let them handle SSL and
-just do http between them and RunDeck servers: * Set up RunDeck as http * in
-profile file, add option -Drundeck.jetty.connector.forwarded=true to RDECK_JVM *
-Set framework.rundeck.url and grails.serverURL to use https
+just do http between them and RunDeck servers:
+
+* Set up RunDeck as http
+* in profile file, add option -Drundeck.jetty.connector.forwarded=true to RDECK_JVM
+* Set framework.rundeck.url and grails.serverURL to use https
 
 [[can-i-integrate-to-ldapactivedirectory]]
 === Can I integrate to LDAP/ActiveDirectory?
