@@ -67,7 +67,7 @@ the automated process yet be flexible enough to complement existing tool chains.
 === How is it different from Jenkins?
 
 For more information see a recent article posted on Rundeck.org:
-http://rundeck.org/news/2014/01/08/Jenkins-is-for-development-Rundeck-is-for-operations.html[Jenkins
+http://rundeck.org/content/2014/01/08/Jenkins-is-for-development-Rundeck-is-for-operations.html[Jenkins
 is for development, Rundeck is for operations.]
 
 Rundeck is not a continuous integration server, and Jenkins is not an ops
