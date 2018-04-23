@@ -2,7 +2,7 @@ There are several top-level targets for a full RunDeck build, but there are also
 
 Requirements:
 
-* Java 7/8.  Make sure `JAVA_HOME` is set.
+* Java 8.  Make sure `JAVA_HOME` is set.
 * GNU Make (for docs and packaging: rpm,deb)
 * [Gradle](http://gradle.org) (can use gradlew wrapper script without installing gradle beforehand)
 
