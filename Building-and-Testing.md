@@ -20,7 +20,7 @@ Gradle based build components already include the "gradle wrapper" so they do no
 
 Gradle and grails can be used to build the entire project, except for the docs.
 
-Grails uses version 2.4.4. 
+Grails uses version 2.5.6 
 
 The top-level build system is GNU Make or gradle.  The Makefile separately invokes gradle to build the subcomponents as well as the docs. 
 
