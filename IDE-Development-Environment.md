@@ -16,7 +16,7 @@ At this point, IDEA will load modules for all of the gradle subprojects, and ind
 
 The "rundeckapp" subproject however is loaded as a Gradle module, so we need to remove it and recreate it as a Grails module.
 
-1. Go to Project settings
+1. Go to "File > Project Structure"
 2. select the "rundeckapp" module and remove it.
 3. In the module list choose Add - Import existing Module.
 4. Select the path to the `rundeckapp` subdir in the rundeck repo. Click Next.
