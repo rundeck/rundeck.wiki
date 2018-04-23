@@ -47,7 +47,7 @@ Now setup an IDEA Run Configuration.
 
 1. Choose Run > Edit Configurations
 2. Add a new Grails configuration, rename it to "run-app"
-3. Select the `rundeckapp` module
+3. Select `rundeck` in the Application section
 5. Use these JVM parameters when running `grails run-app` be sure to replace the appropriate value for `$BASEDIR` since IDEA will not substitute environment variables into the JVM parameters: 
 
         -XX:MaxPermSize=256m -Xmx1024m -Xms256m -server -Drdeck.base=$BASEDIR -Djava.security.auth.login.config=$BASEDIR/server/config/jaas-loginmodule.conf -Drundeck.config.location=$BASEDIR/server/config/rundeck-config.properties -Dserver.port=4440
