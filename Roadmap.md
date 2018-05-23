@@ -16,23 +16,24 @@ User feedback is the primary driver to prioritizing features. The following list
 
 ### Plugins
 * Plugin portal and browser
-* Plugins that allow you to introduce new kinds of workflow steps.
+* Plugins that allow you to introduce new kinds of workflow steps. [Done]
 * Plugins to integrate data sources about the resources in your environment [Done]
 * Plugins to let you invoke remote actions across hosts over your chosen transport or execution mechanism [Done]
 
 ### Workflow
-* Data share between steps
+* Data share between steps [Done]
 * Configurable queue and semaphore
 * Retry (w/ threshold), pre-, post-condition workflows
 * Job iteration and step concurrency
 
 ### Security 
-* Graphical administration of the access control policy
+* Graphical administration of the access control policy [Done - Rundeck PRO]
 
 ### Packaging and installation
 * Debian, Solaris, Windows packaging and service management
 * Chef, Puppet support for installation
 
 ### Technology updates
-* Upgrade to Grails 2.x
-* Upgrade dev tools: gradle, junit
+* Upgrade to Grails 2.x [old]
+* Upgrade to Grails 3 [in-progress: <https://github.com/rundeck/rundeck/projects/1> ]
+* JDK 10 support [in-progress]
