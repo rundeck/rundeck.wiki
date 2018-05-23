@@ -1,16 +1,13 @@
 Howto update rundeck.org site with new docs
 --------------------
 
-We will create a submodule in the gh-pages, containing the docsX.Y branch of [[Rundeck-docs]] repository.
+Rundeck.org site now lives in a separate repo: https://github.com/rundeck/rundeck-org-site
 
-1. Checkout/clone the gh-pages branch of rundeck/rundeck-ghpages
+We will create a submodule in the site repo, containing the docsX.Y branch of [[Rundeck-docs]] repository.
 
-        mkdir rundeck-pages
-        cd rundeck-pages
-        git init
-        git remote add origin git@github.com:rundeck/rundeck-ghpages.git
-        git fetch origin gh-pages:gh-pages
-        git checkout gh-pages
+1. Checkout/clone the master branch of rundeck/rundeck-org-site
+
+        git clone git@github.com:rundeck/rundeck-org-site.git
 
 2. Now we will add the docsX.Y branch of [[Rundeck-docs]] in a subdirectory directory called "X.Y":
 
@@ -30,4 +27,4 @@ We will create a submodule in the gh-pages, containing the docsX.Y branch of [[R
 4. Commit and push the changes
 
         git commit -m "Added docs version X.Y"
-        git push origin gh-pages
+        git push origin master
