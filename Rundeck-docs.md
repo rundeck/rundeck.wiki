@@ -1,6 +1,8 @@
 
 **NOTE:** Documentation process is changing: see https://github.com/rundeck/docs/wiki
 
+**Rundeck 2 documentation info below**
+
 ### About
 
 The rundeck docs are stored in the [rundeck-docs](https://github.com/dtolabs/rundeck-docs) repository.
