@@ -16,6 +16,25 @@ Branches
 
 Other branches are transient at this time.
 
+Documentation
+--------
+
+As of Rundeck 3.0.x development cycle (2018-05), docs have moved to a separate repository:  https://github.com/rundeck/docs instead of residing in this main source repo.
+
+to add/update docs for a release A.B.C, such as "3.0.1":
+
+fork/clone the docs repo https://github.com/rundeck/docs and branch from the "A.B.x" branch, for example "3.0.x"
+
+    git clone -b 3.0.x https://github.com/rundeck/docs rundeck-docs
+
+make a branch from the 3.0.x branch
+
+    git checkout -b my-changes
+
+make changes, commit, push your branch, make a PR to https://github.com/rundeck/docs repo against the correct source branch such as `3.0.x`
+
+
+
 Performing releases
 --------------
 
