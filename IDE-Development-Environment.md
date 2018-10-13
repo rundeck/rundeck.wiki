@@ -1,6 +1,6 @@
-I use IntelliJ IDEA for development, it has pretty good integration with groovy/grails. You should also be able to use Eclipse or Spring's [Groovy/Grails Tool Suite](http://www.springsource.org/downloads/sts-ggts).
+I use IntelliJ IDEA for development, it has pretty good integration with Groovy/Grails. You should also be able to use Eclipse or NetBeans. 
 
-*Current grails version used by master: 2.5.6*
+*Current Grails version used by master: 3.3.8*
 
 ## Install grails
 
