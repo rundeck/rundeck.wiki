@@ -8,27 +8,11 @@ I use IntelliJ IDEA for development, it has pretty good integration with Groovy/
 
 ## Setup IDEA
 
-1. Clone rundeck from github.
+1. Clone rundeck from GitHub.
 2. In IDEA: Import an existing project, select the rundeck git basedir
 3. Choose "Import from external model", and select Gradle
 
 At this point, IDEA will load modules for all of the gradle subprojects, and index the sources.
-
-The "rundeckapp" subproject however is loaded as a Gradle module, so we need to remove it and recreate it as a Grails module.
-
-1. Go to "File > Project Structure"
-2. select the "rundeckapp" module and remove it.
-3. In the module list choose Add - Import existing Module.
-4. Select the path to the `rundeckapp` subdir in the rundeck repo. Click Next.
-5. Select "Create module from existing sources"
-5. Make sure the path is selected and "Grails" shows up on the right side, click Next.
-6. Make sure "grails-X.Y.Z" is selected as your grails library (use version matching above).  If you do not have it in the menu you will have to create a new grails library and select the installation dir for it.  You can install it easily using [sdkman](http://sdkman.io/).
-7. Unselect the web.xml and applicationContext.xml spring configurations if prompted
-7. Click Finish
-8. Choose "OK" to save the project settings.
-
-You should see the `rundeckapp` directory in the project view now.  Right click it, under "Grails" choose "Synchronize Grails Settings".  This will set up the modules for grails plugins and library dependencies.
-
 
 ## Setup testbed
 
@@ -43,7 +27,7 @@ To run in a Debug/development mode, there are a few things you will want to do:
 
         grails.app.context=/
 
-Now setup an IDEA Run Configuration.
+Now set up an IDEA Run Configuration.
 
 1. Choose Run > Edit Configurations
 2. Add a new Grails configuration, rename it to "run-app"
@@ -73,7 +57,6 @@ Here is a minimal rundeck-config.properties file:
     dataSource.dbCreate = update
     dataSource.url = jdbc:h2:file:/path/to/basedir/server/data/grailsdb
 
-
 Finally, here is the IDEA Grails "Run/Debug" configuration that I use to run/debug the full app with a development basedir of /Users/greg/rundeck:
 
 * Command line: 
@@ -90,7 +73,7 @@ Finally, here is the IDEA Grails "Run/Debug" configuration that I use to run/deb
 
 If you get a message like `Resolve error obtaining dependencies: The following artifacts could not be resolved: org.rundeck:rundeck-core:jar:2.10.3-SNAPSHOT, org.rundeck:rundeck-storage-filesys:jar:2.10.3-SNAPSHOT: Could not find artifact org.rundeck:rundeck-core:jar:2.10.3-SNAPSHOT in repo1_maven_org_maven2_ (http://repo1.maven.org/maven2/) (Use --stacktrace to see the full trace)`
 
-The problem is that the rundeck grails app (rundeckapp) depends on rundeck-core and other java libraries.  Since the SNAPSHOT version is not available via a maven repo, it is failing.
+The problem is that the rundeck grails app (rundeckapp) depends on rundeck-core and other Java libraries.  Since the SNAPSHOT version is not available via a maven repo, it is failing.
 
 You will need to install those to your local maven repo.  Perform the following within your rundeck source dir:
 
