@@ -11,8 +11,17 @@ I use IntelliJ IDEA for development, it has pretty good integration with Groovy/
 1. Clone rundeck from GitHub.
 2. In IDEA: Import an existing project, select the rundeck git basedir
 3. Choose "Import from external model", and select Gradle
+4. Enable Lombok annotation processing (see below)
 
 At this point, IDEA will load modules for all of the gradle subprojects, and index the sources.
+
+### Enable Lombok Annotation Processing
+
+Rundeck uses [Lombok](https://projectlombok.org/) for some classes. To enable Lombok processing in IDEA (see [this stackoverflow](https://stackoverflow.com/a/27430992/666481)):
+
+1. In the IDEA Preferences, search for Annotation Processors, and turn on "Enable annotation processing"
+2. In the IDEA Plugins list, search for and install the Lombok plugin
+3. Restart IDEA
 
 ## Setup testbed
 
