@@ -5,12 +5,12 @@
 == General
 
 [[what-is-rundeck]]
-=== What is RunDeck?
+=== What is Rundeck?
 
-RunDeck is cross-platform open source software that helps you automate ad-hoc
-and routine procedures in data center or cloud environments. RunDeck allows you
+Rundeck is cross-platform open source software that helps you automate ad-hoc
+and routine procedures in data center or cloud environments. Rundeck allows you
 to run tasks on any number of nodes from a web-based or command-line interface.
-RunDeck also includes other features that make it easy to scale up your
+Rundeck also includes other features that make it easy to scale up your
 scripting efforts including: access control, workflow building, scheduling,
 logging, and integration with external sources for node and option data.
 
@@ -52,7 +52,7 @@ Rundeck has a few goals of its own:
 * Firstly, we want to create an easy way to define routine sequences as "Job
 workflows" as a basis for runbook automation solutions.
 * Secondly, enable the integration of node and environment metadata sources as
-RunDeck "resource model providers". In this way, Rundeck can use Puppet or Chef
+Rundeck "resource model providers". In this way, Rundeck can use Puppet or Chef
 node data to drive remote execution.
 * Thirdly, evolve role-based access control definitions into a high level DSL
 that ties privilege level to resource model and workflow actions
@@ -92,13 +92,13 @@ information from Jenkins to use as input to Job executions.
 == Interoperability
 
 [[is-rundeck-cross-platform]]
-=== Is RunDeck cross-platform?
+=== Is Rundeck cross-platform?
 
-We're designing RunDeck to work on unix flavors and windows. This assumes the
+We're designing Rundeck to work on unix flavors and windows. This assumes the
 commands you execute can run on the targeted host.
 
 [[what-operating-systems-does-rundeck-run-on]]
-=== What operating systems does RunDeck run on?
+=== What operating systems does Rundeck run on?
 
 Currently, we test on Linux (Redhat, Centos, Ubuntu), Solaris x86, MacOSX. It
 should work on BSD. We have have recently begun testing on Windows.
@@ -109,16 +109,16 @@ should work on BSD. We have have recently begun testing on Windows.
 [[can-i-use-ssl]]
 === Can I use SSL?
 
-Yes, RunDeck server can be configured to use SSL. Consult the Security section
+Yes, Rundeck server can be configured to use SSL. Consult the Security section
 in the manual. http://rundeck.org/docs/administration/configuring-ssl.html
 
 [[can-i-do-ssl-offloading]]
 === Can I do SSL offloading?
 
 Yes, If you have load balancer or reverse proxy, you can let them handle SSL and
-just do http between them and RunDeck servers:
+just do http between them and Rundeck servers:
 
-* Set up RunDeck as http
+* Set up Rundeck as http
 * in profile file, add option -Drundeck.jetty.connector.forwarded=true to RDECK_JVM
 * Set framework.rundeck.url and grails.serverURL to use https
 
