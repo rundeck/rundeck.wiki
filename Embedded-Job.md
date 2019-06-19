@@ -2,13 +2,13 @@
 
 ### Overview
 
-The ability to put a run button on a web page, in an email, or a wiki allows any resourceful system administrators a new way to integrate RunDeck into their environment.  Place a run button next to a key performance graph or in a standard operating procedure wiki page and you can make the information actionable with the security and traceability of RunDeck.  The opportunity for new and unique ways of integrating RunDeck become possible.
+The ability to put a run button on a web page, in an email, or a wiki allows any resourceful system administrators a new way to integrate Rundeck into their environment.  Place a run button next to a key performance graph or in a standard operating procedure wiki page and you can make the information actionable with the security and traceability of Rundeck.  The opportunity for new and unique ways of integrating Rundeck become possible.
 
 Embedding a Job makes available the following through the embedded widget
 
 1. The FQJN - Fully Qualified Job Name.  This includes the server hosting it.
 2. A button to run the job controlled by the servers ACL
-3. An Info icon that takes the user to the Job's RunDeck page with the full context of RunDeck.
+3. An Info icon that takes the user to the Job's Rundeck page with the full context of Rundeck.
 4. The form inputs that would need to be entered to run the job
 5. The status of the Job as it's currently represented on the server
 6. A summary of the last run
