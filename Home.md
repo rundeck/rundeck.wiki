@@ -19,7 +19,7 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 * [[Mysql setup guide]]
 
 ## Misc
-* [[Plugins]] for RunDeck 1.3+
+* [[Plugins]] for Rundeck 1.3+
 * [[Screencasts]]
 * [[Resource-model-providers]]
 * [[Node Filter and Summary]]
