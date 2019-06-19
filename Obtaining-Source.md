@@ -1,4 +1,4 @@
-There are two ways to obtain the source code to RunDeck.
+There are two ways to obtain the source code to Rundeck.
 
 ## Using git
 
@@ -14,5 +14,5 @@ In addition, the CA bundle must be updated for git to be able to connect to gith
 
 ## Downloading a source distribution
 
-The source can be downloaded from [RunDeck's download page](http://rundeck.org/downloads.html).
+The source can be downloaded from [Rundeck's download page](http://rundeck.org/downloads.html).
 
