@@ -1,4 +1,4 @@
-There are several top-level targets for a full RunDeck build, but there are also ways to only build the lower-level components during development or testing.
+There are several top-level targets for a full Rundeck build, but there are also ways to only build the lower-level components during development or testing.
 
 Requirements:
 
