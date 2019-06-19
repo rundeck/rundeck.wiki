@@ -1,4 +1,4 @@
-This script may help you get started creating a resource model for your RunDeck Project. 
+This script may help you get started creating a resource model for your Rundeck Project. 
 Given a set of hosts, this script will SCP a collection script and execute it. The results are then copied back and then aggregated.
 
 ## Usage
