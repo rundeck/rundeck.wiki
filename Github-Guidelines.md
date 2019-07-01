@@ -52,6 +52,7 @@ This is related to Commit Hygiene:
 
 1. Avoid reformatting code when performing other changes.
 2. If you need to reformat something, do it in a discrete commit.
+3. To avoid having your code reformatted, please ensure that you are utilizing both .editorconfig and .eslintrc.js files located in ``grails-spa`` directory. See the section titled "JavaScript Coding Standard" below.
 
 For example, if the source is using tabs and you want to convert it to spaces, do that in a separate commit before or after other impactful code changes;  the reformatting is unrelated to the other changes.
 
@@ -60,6 +61,12 @@ For example, if the source is using tabs and you want to convert it to spaces, d
 Reviewers of your PR, and future readers of the commit history, will have a hard time discerning *what was changed*.  If you must reformat, do it in a discrete commit, so that reviewers can look at the pertinent commit changes separately from the format changes.
 
 Sample commit message: `cleanup: reformat via IDE`
+
+## JavaScript Coding Standard - Code Formatting for Vue and JS files in rundeckapp/grails-spa director
+
+To ensure that the code is formatted per spec, we employ both an .editorconfig and eslintrc.js file. The contents of these files may change from time to time, but their use when adding/editing Vue or JS files that reside in the ``grails-spa`` directory is practically a requirement. Ensure that you are loading the .editorconfig file in your IDE as well as running ``npm run start`` while making changes to files in the ``grails-spa`` directory. The ensures that your code (changes) are being properly limited and that the formatting is aligned with the StandardJS ruleset.
+
+For more information about the StandardJS ruleset, please visit [the StandardJS github page](https://github.com/standard/standard/blob/master/README.md).
 
 ## Milestones
 
@@ -136,9 +143,3 @@ Procedure:
     2. cherry-pick the commits from the original fix
     3. create a new PR, target the `maint-V.0.x` branch with your fixes
 4. Add the PR to the appropriate Milestone
-
-## JavaScript Coding Standard - Code Formatting for Vue and JS files in rundeckapp/grails-spa director
-
-To ensure that the code is formatted per spec, we employ both an .editorconfig and eslintrc.js file. The contents of these files may change from time to time, but their use when adding/editing Vue or JS files that reside in the ``grails-spa`` directory is practically a requirement. Ensure that you are loading the .editorconfig file in your IDE as well as running ``npm run start`` while making changes to files in the ``grails-spa`` directory. The ensures that your code (changes) are being properly limited and that the formatting is aligned with the StandardJS ruleset.
-
-For more information about the StandardJS ruleset, please visit [the StandardJS github page](https://github.com/standard/standard/blob/master/README.md).
