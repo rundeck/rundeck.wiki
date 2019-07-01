@@ -73,6 +73,7 @@ General guidelines:
 
 * Assign a label of `bug` or `enhancement` if appropriate
 * For bug reports: include Version information, info on how to reproduce it, etc (see github issue template)
+* If you are writing/editing Vue or JS files that reside in the rundeckapp/grails-spa directory, make sure to load the .editorconfig and eslintrc.js.
 
 ## Pull Requests
 
@@ -123,7 +124,7 @@ Example:
 
 ## Backporting
 
-Sometimes we need to backport changes to one or more previous maintainence releases.
+Sometimes we need to backport changes to one or more previous maintenance releases.
 
 
 Procedure:
@@ -135,3 +136,9 @@ Procedure:
     2. cherry-pick the commits from the original fix
     3. create a new PR, target the `maint-V.0.x` branch with your fixes
 4. Add the PR to the appropriate Milestone
+
+## JavaScript Coding Standard - Code Formatting for Vue and JS files in rundeckapp/grails-spa director
+
+To ensure that the code is formatted per spec, we employ both an .editorconfig and eslintrc.js file. The contents of these files may change from time to time, but their use when adding/editing Vue or JS files that reside in the ``grails-spa`` directory is practically a requirement. Ensure that you are loading the .editorconfig file in your IDE as well as running ``npm run start`` while making changes to files in the ``grails-spa`` directory. The ensures that your code (changes) are being properly limited and that the formatting is aligned with the StandardJS ruleset.
+
+For more information about the StandardJS ruleset, please visit [the StandardJS github page](https://github.com/standard/standard/blob/master/README.md).
