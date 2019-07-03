@@ -96,6 +96,11 @@ General guidelines:
 
     Hard to tell which issue it is addressing without clicking it, or if the issue is not referenced in the commit/description
 
+* Assign a reviewer to the PR, and to the pulse in Monday
+    > What if I don't?
+
+    Without assigning it, it is less likely to get reviewed soon.  Even if you assign the "wrong" person, they can reassign it to someone appropriate, so better to assign it than not.
+
 Example:
 
     Pull Request
