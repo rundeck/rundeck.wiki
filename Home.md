@@ -6,6 +6,7 @@ Welcome to the open source rundeck project.  We use this wiki for collaboration 
 ## Development info
 
 * [[Development]] process
+* [[Github Guidelines]]
 * [[Developer Guidelines]]
 * [[Building and Testing]]
 * [[IDE Development Environment]]
