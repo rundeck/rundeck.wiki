@@ -101,6 +101,11 @@ General guidelines:
 
     Without assigning it, it is less likely to get reviewed soon.  Even if you assign the "wrong" person, they can reassign it to someone appropriate, so better to assign it than not.
 
+* Write documentation for new features/configurations.  (See [Documentation] section)
+    > What if I don't?
+
+    Without documentation, a new feature may not be visible to users.
+
 Example:
 
     Pull Request
@@ -133,6 +138,12 @@ Example:
     You have introduced a change to master that may break someone else's PR or local build
 * Merge a PR without assigning it to a Milestone (See above). 
 * Merge a PR without it having been Approved by a reviewer.
+
+## Documentation
+
+**DO**
+
+* Create a PR against the primary branch in the <https://github.com/rundeck/docs> repo to add documentation about the new behavior or/configurations, **especially if your change is an enhancement that is not end-user visible in the GUI**. See the Docs repo for more information.
 
 ## Backporting
 
