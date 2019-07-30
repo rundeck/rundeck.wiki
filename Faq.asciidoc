@@ -295,6 +295,14 @@ https://github.com/rundeck/rundeck/issues/1049[#1049])
 [[how-do-i-change-the-default-session-timeout-duration]]
 === How do I change the default session timeout duration?
 
+**For Rundeck 3:**
+
+See the https://docs.rundeck.com/docs/administration/configuration/system-properties-configuration.html#properties-reference[System Configuration]
+
+Use config property `server.session.timeout`.
+
+**For Rundeck 2:**
+
 1.  edit `/var/lib/rundeck/exp/webapp/WEB-INF/web.xml` (change path depending on
 you Rundeck install)
 2.  find `<session-config>`
