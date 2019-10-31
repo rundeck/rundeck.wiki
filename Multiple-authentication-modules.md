@@ -13,7 +13,7 @@ Here is an example combining an LDAP module flagged as `sufficient`, and a flat 
         contextFactory="com.sun.jndi.ldap.LdapCtxFactory"
         providerUrl="ldap://server:389"
         bindDn="cn=Manager,dc=example,dc=com"
-        bindPassword="secrent"
+        bindPassword="secret"
         authenticationMethod="simple"
         forceBindingLogin="false"
         userBaseDn="ou=People,dc=test1,dc=example,dc=com"
