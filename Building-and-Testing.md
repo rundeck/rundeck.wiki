@@ -5,6 +5,7 @@ Requirements:
 * Java 8.  Make sure `JAVA_HOME` is set.
 * GNU Make (for docs and packaging: rpm,deb)
 * [Gradle](http://gradle.org) (can use gradlew wrapper script without installing gradle beforehand)
+* Docker (for test suite)
 
 Rundeck is composed of these components:
 
