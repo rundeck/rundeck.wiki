@@ -32,10 +32,6 @@ To build the rundeck-launcher:
 
     ./gradlew build
 
-To build the rpm (depends on full gradle build)
-
-    cd packaging && make rpm
-
 To build the .deb  (depends on full gradle build)
 
     cd packaging && make deb
