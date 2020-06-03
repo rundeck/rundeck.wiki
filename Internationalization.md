@@ -6,7 +6,7 @@ Most (but not all) of the Rundeck web user interface can be internationalized us
 
 ## Grails
 
-Rundeck is based on Grails (2.4.4 currently).  If you want to read more about Grails internationalization, see [this page](http://grails.org/doc/2.4.4/guide/i18n.html).
+Rundeck is based on Grails.  If you want to read more about Grails internationalization, see [this page](https://docs.grails.org/latest/guide/i18n.html).
 
 ## How to
 
