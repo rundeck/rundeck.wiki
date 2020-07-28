@@ -1,6 +1,6 @@
 I use IntelliJ IDEA for development, it has pretty good integration with Groovy/Grails. You should also be able to use Eclipse or NetBeans. 
 
-*Current Grails version used by master: 3.3.8*
+*Current Grails version used by main: 4.0.3*
 
 ## Install grails
 
