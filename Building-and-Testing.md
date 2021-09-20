@@ -3,9 +3,10 @@ There are several top-level targets for a full Rundeck build, but there are also
 Requirements:
 
 * Java 8.  Make sure `JAVA_HOME` is set.
-* GNU Make (for docs and packaging: rpm,deb)
 * [Gradle](http://gradle.org) (can use gradlew wrapper script without installing gradle beforehand)
 * Docker (for test suite)
+* Nodejs 12 (for UI code)
+* Docker
 
 Rundeck is composed of these components:
 
@@ -14,27 +15,24 @@ Rundeck is composed of these components:
     * rundeck-storage/* - located in `rundeck-storage/`
 * plugins - located in `plugins/`. Build system: [gradle](http://gradle.org)
 * rundeckapp - located in `rundeckapp/`. Build system: [grails](http://grails.org). (Depends on *core libs*,*plugins*)
-* docs - located in `docs/`. Build system: GNU Make, [pandoc](http://johnmacfarlane.net/pandoc/). *optional*
-* rundeck-laucher - located in `rundeck-launcher/`. Build system: gradle
+* several different locations for UI modules using Vue, built with Nodejs 12
 
 Gradle based build components already include the "gradle wrapper" so they do not require a local gradle installation.  You can use the `gradlew` or `gradlew.bat` scripts that are included.
 
 Gradle and grails can be used to build the entire project, except for the docs.
 
-Grails uses version 3.3.8  
+Grails uses version 4.0.3
 
-The top-level build system is GNU Make or gradle.  The Makefile separately invokes gradle to build the subcomponents as well as the docs. 
+The top-level build system is gradle.
+
+Note: RPM/deb packaging is built separately in the rundeck/packaging and rundeck/packaging-core repositories.
 
 Performing a Full Build
 ---------
 
-To build the rundeck-launcher:
+To build the file `rundeckapp/build/libs/rundeck-$VERSION.war`:
 
     ./gradlew build
-
-To build the .deb  (depends on full gradle build)
-
-    cd packaging && make deb
 
 Building using an HTTP proxy
 ----
@@ -76,17 +74,13 @@ Component builds
 * core : use gradle directly: `./gradlew -p core clean build`
 * plugins: use gradle: `./gradlew -p plugins`. (Depends on *core*)
 * rundeckapp: use gradle, or use grails directly. 
-    * gradle: `./gradlew -p rundeckapp build` (this internally downloads and uses grails)
-    * grails: Set your `GRAILS_HOME` env variable to a Grails 2.4.4 installation.  Then perform: `cd rundeckapp; grails prod war`.  (Depends on *core*,*plugins*)
-* rundeck-launcher: use gradle. `./gradlew -p rundeck-launcher clean build`  (Depends on *core*,*plugins*,*rundeckapp*)
+    * gradle: `./gradlew -p rundeckapp build`
 
 
 Building Documentation
 ----
 
-Documentation requires [pandoc](http://johnmacfarlane.net/pandoc/) to build. This is only required for the `rpm/deb` targets. Set your PATH to include the location of pandoc. e.g. `export PATH=$PATH:$HOME/.cabal/bin`. Then use GNU Make:
-
-    cd docs; make
+Documentation is in the rundeck/docs github repo.
 
 Testing
 ------
