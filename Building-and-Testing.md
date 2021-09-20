@@ -6,7 +6,6 @@ Requirements:
 * [Gradle](http://gradle.org) (can use gradlew wrapper script without installing gradle beforehand)
 * Docker (for test suite)
 * Nodejs 12 (for UI code)
-* Docker
 
 Rundeck is composed of these components:
 
