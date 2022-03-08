@@ -5,7 +5,7 @@ Requirements:
 * Java 8.  Make sure `JAVA_HOME` is set.
 * [Gradle](http://gradle.org) (can use gradlew wrapper script without installing gradle beforehand)
 * Docker (for test suite)
-* Nodejs 12 (for UI code)
+* Nodejs 16 (for UI code)
 
 Rundeck is composed of these components:
 
@@ -14,7 +14,7 @@ Rundeck is composed of these components:
     * rundeck-storage/* - located in `rundeck-storage/`
 * plugins - located in `plugins/`. Build system: [gradle](http://gradle.org)
 * rundeckapp - located in `rundeckapp/`. Build system: [grails](http://grails.org). (Depends on *core libs*,*plugins*)
-* several different locations for UI modules using Vue, built with Nodejs 12
+* several different locations for UI modules using Vue, built with Nodejs 16
 
 Gradle based build components already include the "gradle wrapper" so they do not require a local gradle installation.  You can use the `gradlew` or `gradlew.bat` scripts that are included.
 
