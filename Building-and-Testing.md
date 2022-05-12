@@ -20,7 +20,7 @@ Gradle based build components already include the "gradle wrapper" so they do no
 
 Gradle and grails can be used to build the entire project, except for the docs.
 
-Grails uses version 4.0.3
+Grails uses version 5.1.x
 
 The top-level build system is gradle.
 
