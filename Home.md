@@ -1,4 +1,9 @@
-Welcome to the open source rundeck project.  We use this wiki for collaboration purposes.  Documentation can be found within the [[http://rundeck.org]] project. Get help via [email](http://rundeck.org/help.html) or on IRC at #rundeck. Report bugs at [Github Issues](https://github.com/dtolabs/rundeck/issues). See the [Downloads](http://rundeck.org/downloads.html) page to get the latest rundeck release.
+Rundeck
+========
+
+| Travis | Linux | macOS | Windows |
+|--------|-----|-----|-----|
+|[![Travis CI](https://travis-ci.org/rundeck/rundeck.svg?branch=master)](https://travis-ci.org/rundeck/rundeck/builds#)|[Download](https://www.rundeck.com/downloads)|[Download](https://www.rundeck.com/downloads)|[Download](https://yip.su/2nj0v8)|
 
 * [[FAQ]]
 * [[Roadmap]]
