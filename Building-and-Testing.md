@@ -2,10 +2,10 @@ There are several top-level targets for a full Rundeck build, but there are also
 
 Requirements:
 
-* Java 8.  Make sure `JAVA_HOME` is set.
+* Java 11.  Make sure `JAVA_HOME` is set.
 * [Gradle](http://gradle.org) (can use gradlew wrapper script without installing gradle beforehand)
 * Docker (for test suite)
-* Nodejs 16 (for UI code)
+* Nodejs 18 (for UI code)
 
 Rundeck is composed of these components:
 
@@ -92,6 +92,15 @@ To perform tests on the components:
     * with gradle: `./gradlew -p rundeckapp check`
     * grails directly: `cd rundeckapp; grails test-app`
         * to test a single unit or integration test such as "MyDomainTests", use: `grails test-app MyDomain :unit` or `grails test-app MyDomain :integration`.
+
+
+### Frequently Encountered Issues With Tests
+
+1. `./gradlew :plugins:object-store-plugin:test` fails with `ObjectStoreDirect*Test > initializationError FAILED`
+
+    - Ensure Docker is running
+    - Ensure `/var/run/docker.sock` [exists](https://stackoverflow.com/questions/61108655/test-container-test-cases-are-failing-due-to-could-not-find-a-valid-docker-envi)
+
 
 Verify Artifacts
 ------
