@@ -6,7 +6,6 @@ Rundeck
 |[![Travis CI](https://travis-ci.org/rundeck/rundeck.svg?branch=master)](https://travis-ci.org/rundeck/rundeck/builds#)|[Download](https://www.rundeck.com/downloads)|[Download](https://www.rundeck.com/downloads)|[Download](https://yip.su/2nj0v8)|
 
 * [[FAQ]]
-* [[Roadmap]]
 
 ## Development info
 
