@@ -18,7 +18,7 @@ Rundeck
 
 ## Database setup
 
-* [[Database setup guide]]
+* Please use the setup instructions at: https://docs.rundeck.com/docs/administration/configuration/database/
 
 ## Misc
 * [[Plugins]]
