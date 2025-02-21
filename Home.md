@@ -25,7 +25,6 @@ Rundeck
 
 ## Misc
 * [[Plugins]]
-* [[Screencasts]]
 * [[Resource-model-providers]]
 * [[Node Filter and Summary]]
 * Musings: [[Ad hoc Decks]], [[Card game metaphor]], [[Embedded Job]]
