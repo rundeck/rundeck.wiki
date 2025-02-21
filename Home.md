@@ -16,9 +16,9 @@ Rundeck
 * [[IDE Development Environment]]
 
 
-## Relational Database setup
+## Database setup
 
-* [[Mysql setup guide]]
+* [[Database setup guide]]
 
 ## Misc
 * [[Plugins]]
