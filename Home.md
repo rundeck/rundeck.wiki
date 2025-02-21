@@ -19,8 +19,3 @@ Rundeck
 ## Database setup
 
 * Please use the setup instructions at: https://docs.rundeck.com/docs/administration/configuration/database/
-
-## Misc
-* [[Plugins]]
-* [[Resource-model-providers]]
-* [[Node Filter and Summary]]
