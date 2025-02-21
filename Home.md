@@ -15,9 +15,6 @@ Rundeck
 * [[Building and Testing]]
 * [[IDE Development Environment]]
 
-## Windows Integration
-
-* [[Scheduling GUI Apps]] with rundeck
 
 ## Relational Database setup
 
